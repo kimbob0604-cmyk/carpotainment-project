@@ -19,3 +19,6 @@ site/logos_dl/pokemon.svg
 
 # 팀 대본 원본(팀 파일, 저장소에 올리지 않음)
 발표대본.docx
+
+# 공유용 HTML 사본(원본은 deploy/·site/·demo/)
+공유용_html/

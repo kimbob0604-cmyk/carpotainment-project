@@ -75,7 +75,7 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:6px
 .driving .spd{display:block}
 .spd .lim{display:inline-grid;place-items:center;width:2.6cqw;height:2.6cqw;margin-left:1cqw;border-radius:50%;border:.35cqw solid #d8373a;background:#fff;color:#111;font:700 1cqw Inter,sans-serif;vertical-align:.6cqw}
 .drive{position:absolute;left:50%;bottom:1.2cqw;transform:translateX(-50%);display:none;align-items:flex-end;gap:.7cqw;padding:.8cqw;border-radius:1.4cqw;background:#0b0f15e8;border:1px solid #ffffff18;backdrop-filter:blur(6px)}
-.driving .drive{display:flex}
+.map .drive{display:flex}
 .drive button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2cqw;min-width:6cqw;height:5.4cqw;border-radius:1cqw;background:#1b222b;font-size:.95cqw;color:#cfd6de;user-select:none;-webkit-user-select:none;touch-action:none}
 .drive button svg{width:1.6cqw;height:1.6cqw}
 .drive button.on{background:#ffcf6b;color:#0b0d10}
@@ -650,11 +650,12 @@ function drive(t) {
   $('#mstate').textContent = S.gear === 'D' ? `${RD[C.road].name} · ${Math.round(C.v)}km/h${C.v > 0 ? ' · 정차 전용 모드 잠김' : ''}` : `${RD[C.road].name} · 정차 중 · 공간 모드 사용 가능`;
   const nt = !C.arrived && nextTurn(C.plan), m = nt ? Math.round(nt.dist * M_PER_PX / 10) * 10 : 0;
   const tx = C.turn ? `다음 교차로에서 ${C.turn === 'L' ? '좌회전' : '우회전'} (직접 지정)` : nt ? (nt.kind === 'U' ? '경로를 벗어났습니다 · U턴하거나 다음 교차로에서 다시 안내' : `${m}m 앞 ${{ L: '좌회전', R: '우회전', S: '직진' }[nt.kind]} · ${RD[nt.road].name}`) : C.plan && !C.arrived ? `${dest.short}까지 직진` : '';
-  $('#sig').classList.toggle('on', S.gear === 'D' && !!tx); $('#sigTx').textContent = tx;
+  const hint = S.gear !== 'D' ? (C.arrived ? '가속(↑)을 누르면 다시 출발 · 목적지는 오른쪽 위에서 선택' : '가속(↑)을 누르면 D로 바뀌며 출발합니다') : tx;
+  $('#sig').classList.toggle('on', !!hint && S.view !== 'mode'); $('#sigTx').textContent = hint;
   $$('#drive [data-k]').forEach(b => b.classList.toggle('on', (b.dataset.k === 'gas' && C.gas) || (b.dataset.k === 'brake' && C.brake) || b.dataset.k === C.turn));
   requestAnimationFrame(drive);
 }
-function setTurn(k) { if (S.gear !== 'D') return; C.turn = C.turn === k ? null : k; if (C.turn) log('주행', `방향지시등 ${k === 'L' ? '왼쪽' : '오른쪽'} (직접 지정)`); }
+function setTurn(k) { C.turn = C.turn === k ? null : k; if (C.turn) log('주행', `방향지시등 ${k === 'L' ? '왼쪽' : '오른쪽'} (직접 지정)`); }
 function uTurn() { if (S.gear !== 'D') return; if (C.v > 8) { toast('속도를 8km/h 아래로 줄인 뒤 U턴하세요'); return; } C.dir *= -1; C.endWarn = false; C.lastX = null; C.arrived = false; log('주행', 'U턴'); C.plan = plan(); drawRoute(C.plan); }
 C.plan = plan(); drawRoute(C.plan); drawPois();
 
@@ -719,7 +720,7 @@ const kMode = () => { const ids = CFG.modes.map(m => m.id).filter(id => S.gear =
 const kZone = () => { S.zone = ZONES[(ZONES.indexOf(S.zone) + 1) % ZONES.length]; log('하드키', `볼륨 존 → ${ZN[S.zone]}`); toast(`볼륨 존: ${ZN[S.zone]}`); render(); };
 $('#drive').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; if (b.dataset.k === 'L' || b.dataset.k === 'R') setTurn(b.dataset.k); else if (b.dataset.k === 'U') uTurn(); });
 function press(k) {
-  if (S.gear !== 'D') { toast('기어를 D로 바꾸면 운전할 수 있습니다'); return; }
+  if (S.gear !== 'D') { if (k !== 'gas') { toast('가속(↑)을 누르면 D로 바뀌며 출발합니다'); return; } setGear('D', '가속'); if (S.gear !== 'D') return; }
   if (k === 'gas') { const L = RD[C.road].L, stuck = C.v < 1 && ((C.dir > 0 && C.s >= L - 1) || (C.dir < 0 && C.s <= 1));
     if (stuck) { C.dir *= -1; C.endWarn = false; C.lastX = null; toast('방향을 돌려 다시 출발합니다'); log('주행', '길 끝에서 방향 전환'); }
     if (C.arrived) { C.arrived = false; }
@@ -739,7 +740,7 @@ document.addEventListener('keydown', e => { if (e.target.closest?.('input')) ret
   if (e.key === '1') kMode(); else if (e.key === '2') undo('하드키'); else if (e.key === '3') kZone();
   else if (e.key === 'p' || e.key === 'P') setGear('P', '키보드'); else if (e.key === 'd' || e.key === 'D') setGear('D', '키보드');
   else if (e.key === 'Escape') { $('#vsheet').classList.remove('on'); done(false); }
-  else if (e.key.startsWith('Arrow') && S.gear === 'D') { e.preventDefault(); if (e.key === 'ArrowUp') { if (!e.repeat) press('gas'); } else if (e.key === 'ArrowDown') { if (!e.repeat) press('brake'); } else setTurn(e.key === 'ArrowLeft' ? 'L' : 'R'); }
+  else if (e.key.startsWith('Arrow') && (S.gear === 'D' || e.key !== 'ArrowDown')) { e.preventDefault(); if (e.key === 'ArrowUp') { if (!e.repeat) press('gas'); } else if (e.key === 'ArrowDown') { if (!e.repeat) press('brake'); } else setTurn(e.key === 'ArrowLeft' ? 'L' : 'R'); }
   else if ((e.key === 'u' || e.key === 'U') && S.gear === 'D') uTurn(); });
 const tick = () => { const d = new Date(); $('#clock').textContent = d.toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', hour12: false });
   $('#date').textContent = d.toLocaleDateString('ko-KR', { month: 'long', day: 'numeric', weekday: 'long' }); }; tick(); setInterval(tick, 15000);
