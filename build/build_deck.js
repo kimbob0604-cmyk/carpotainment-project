@@ -8,6 +8,7 @@ const CS = require("../data/cases.json");      // 사이트 사례 파일과 같
 const SCRIPT = require("../data/script.json");  // 발표 대본 → 슬라이드 노트
 const DEMO_URL = "https://kimbob0604-cmyk.github.io/carpotainment-benchmark/service/";
 const SITE_URL = "https://kimbob0604-cmyk.github.io/carpotainment-benchmark/"; // 현업 사례 벤치마크 사이트(GitHub Pages)
+const HOME_URL = "https://kimbob0604-cmyk.github.io/carpotainment-project/"; // 시연 첫 화면(시연 2개 + PPT·대본 내려받기)
 const out = process.argv[2] || "../카포테인먼트_최종발표.pptx";
 
 const pres = new P(); pres.layout = "LAYOUT_WIDE"; pres.author = ""; pres.company = ""; pres.title = ""; pres.subject = "";
@@ -541,17 +542,17 @@ function s24(s) {
   H.sub(s, { x: 660, r: 930 }, "직접 눌러 보기");
   s.addImage({ path: A("demo_shot.png"), x: p(32.4), y: p(168), w: p(600), h: p(337.5 * 0.9), sizing: { type: "cover", w: p(600), h: p(303.75) }, hyperlink: { url: DEMO_URL } });
   s.addShape(pres.shapes.RECTANGLE, { x: p(32.4), y: p(168), w: p(600), h: p(303.75), fill: { type: "none" }, line: { color: C.rule, width: 0.75 } });
-  // QR 2개: 왼쪽 = 우리 서비스(공간 모드), 오른쪽 = 사례 벤치마크 사이트
-  [["demo_qr.png", DEMO_URL, "우리 서비스", "공간 모드"], ["site_qr.png", SITE_URL, "사례 벤치마크", "사례 8건 · 7개 브랜드"]].forEach(([img, url, t, b], i) => {
-    const x = 668 + i * 134;
-    s.addImage({ path: A(img), x: p(x), y: p(170), w: p(118), h: p(118), hyperlink: { url } });
-    s.addText([{ text: t, options: { bold: true, color: C.ink, fontSize: 11, breakLine: true } }, { text: b, options: { color: C.unit, fontSize: 9 } }],
-      { x: p(x), y: p(292), w: p(118), h: p(30), align: "center", fontFace: F.b, margin: 0, valign: "top" });
+  // 링크 3개(QR 대신 눌러서 바로 열기): 첫 화면 · 공간 모드 시연 · 사례 벤치마크
+  [[HOME_URL, "시연 첫 화면", "kimbob0604-cmyk.github.io/carpotainment-project"], [DEMO_URL, "공간 모드 서비스", "…/carpotainment-benchmark/service"], [SITE_URL, "사례 벤치마크", "…/carpotainment-benchmark"]].forEach(([url, tt, u], i) => {
+    const y = 170 + i * 52;
+    s.addShape(pres.shapes.RECTANGLE, { x: p(668), y: p(y), w: p(262), h: p(44), fill: { color: i === 0 ? C.main : "FFFFFF" }, line: { color: i === 0 ? C.main : C.rule, width: 0.75 }, hyperlink: { url } });
+    s.addText([{ text: tt + "  ↗", options: { bold: true, color: i === 0 ? "FFFFFF" : C.ink, fontSize: 11.5, breakLine: true, hyperlink: { url } } }, { text: u, options: { color: i === 0 ? "FFE3E3" : C.unit, fontSize: 8.5, hyperlink: { url } } }],
+      { x: p(678), y: p(y), w: p(246), h: p(44), fontFace: F.b, margin: 0, valign: "middle" });
   });
   ["① 안암동 직접 주행 → 주차장 도착 → P", "② 가족 → 영화관 1탭 · 음성 확인 카드", "③ 주행 중 모드 잠금 · 화면 고장 → 하드키", "④ 사례 사이트: 8건 직접 조작 · 비교표"].forEach((t, i) =>
     s.addText(t, { x: p(668), y: p(332 + i * 34), w: p(262), h: p(29), fontFace: F.r, fontSize: 10.5, color: C.ink, margin: [0, 6, 0, 6], fill: { color: i === 0 ? C.tint : C.band }, valign: "middle" }));
-  note(s, "GitHub Pages 공개 링크 · 로그인 없이 접속", 668, 472, 262);
-  s.addNotes("시연 30초+20초+10초. 링크가 안 열리면 노트북의 demo/index.html을 크롬으로 열기. #family-cinema를 주소 뒤에 붙이면 바로 그 상태로 시작. 오른쪽 QR은 현업 사례 시연 사이트(현대 포켓몬 테마·테슬라·화웨이·리오토·NIO·샤오미·지커), 로컬 백업은 site/index.html.");
+  note(s, "링크를 눌러 바로 시연 · 로그인 없이 접속", 668, 472, 262);
+  s.addNotes("시연 30초+20초+10초. 링크가 안 열리면 노트북의 demo/index.html을 크롬으로 열기. #family-cinema를 주소 뒤에 붙이면 바로 그 상태로 시작. 오른쪽 링크는 시연 첫 화면·공간 모드·사례 사이트(현대 포켓몬 테마·테슬라·화웨이·리오토·NIO·샤오미·지커), 로컬 백업은 site/index.html.");
 }
 
 // ═════════ 29. 불만 → 해결 ═════════
