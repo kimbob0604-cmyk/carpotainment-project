@@ -5,7 +5,7 @@ const P = require("pptxgenjs");
 const R = require("../data/data_register.json");
 const M = require("../data/demo_modes.json");
 const CS = require("../data/cases.json");      // 사이트 사례 파일과 같은 근거(scripts/export_cases.js)
-const SCRIPT = require("../data/script.json");  // 발표 대본 → 슬라이드 노트
+const SCRIPT = require("../data/script.json");  // 팀 대본(발표대본.docx)에서 옮긴 쪽별 노트
 const DEMO_URL = "https://kimbob0604-cmyk.github.io/carpotainment-benchmark/service/";
 const SITE_URL = "https://kimbob0604-cmyk.github.io/carpotainment-benchmark/"; // 현업 사례 벤치마크 사이트(GitHub Pages)
 const HOME_URL = "https://kimbob0604-cmyk.github.io/carpotainment-project/"; // 시연 첫 화면(시연 2개 + PPT·대본 내려받기)
@@ -673,11 +673,10 @@ const ap = (title, source) => { const s = slide(); H.content(s, { section: "Appe
     { x: p(32.4), y: p(168), w: p(897), colW: [p(190), p(707)], rowH: p(25), fontFace: F.r, fontSize: 10.5, margin: [0, 0.06, 0, 0.06], valign: "middle" });
 }
 
-// ── 노트: 대본(data/script.json) + 시연 순서 + 기존 메모 ──
-{ const byN = Object.fromEntries(SCRIPT.slides.map((x) => [x.n, x])), D = SCRIPT.demo;
+// ── 노트: 팀 대본(발표대본.docx → data/script.json) + 출처 세부 메모 ──
+{ const byN = Object.fromEntries(SCRIPT.slides.map((x) => [x.n, x]));
   ALL.forEach((s) => { const sc = byN[s._n], parts = [];
-    if (sc) parts.push(`[${sc.who} · 약 ${sc.sec}초]\n${sc.text}`);
-    if (s._n === D.at) parts.push(`\n[사이트 시연 5분 · ${D.who}]\n${D.url}\n` + D.steps.map((x) => `${x.t}  ${x.do}\n      “${x.say}”`).join("\n") + `\n백업: ${D.backup}`);
+    if (sc) parts.push(`[${sc.who || ""}]\n${sc.text}`);
     if (s._memo.length) parts.push(`\n(참고) ${s._memo.join(" / ")}`);
     if (parts.length) s._raw(parts.join("\n")); }); }
 pres.writeFile({ fileName: out }).then((f) => console.log("ok", f, "slides", N));

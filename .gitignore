@@ -16,3 +16,6 @@ __pycache__/
 
 # 쓰지 않는 캐릭터 브랜드 로고
 site/logos_dl/pokemon.svg
+
+# 팀 대본 원본(팀 파일, 저장소에 올리지 않음)
+발표대본.docx
