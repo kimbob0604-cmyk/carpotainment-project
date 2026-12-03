@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><!--__TITLE__--></title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 페이지 틀: 산업 벤치마크 보고서 형식. 큰 영문 헤드라인·장식 애니메이션 없이 번호 붙은 절, 표, 출처 중심 */
+:root{color-scheme:dark;--bg:#0c0e11;--bg2:#121519;--ink:#eceef1;--mute:#9aa1a9;--dim:#636a73;--line:#23272d;--hi:#c8322b;--ac:#7fd1ff;--sans:Pretendard,"Pretendard Variable","Noto Sans KR",system-ui,sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 var(--sans);letter-spacing:-.005em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+a{color:inherit}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:4px}
+.pbar{position:fixed;inset:0 0 auto;height:2px;z-index:60}.pbar i{display:block;height:100%;background:var(--hi);transform:scaleX(0);transform-origin:0 50%}
+nav.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:24px;height:56px;padding:0 max(3vw,16px);background:#0c0e11f2;border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.logo{font-weight:700;font-size:15px;text-decoration:none;display:flex;align-items:center;gap:10px}.logo i{width:10px;height:10px;background:var(--hi);display:block}
+.logo small{font-weight:400;color:var(--dim);font-size:13px}
+nav.top .links{margin-left:auto;display:flex;gap:4px}
+nav.top .links a{font-size:13.5px;text-decoration:none;color:var(--mute);padding:6px 10px;border-radius:4px}nav.top .links a:hover{color:#fff;background:#ffffff0d}
+nav.top .links a b{font-family:"IBM Plex Mono",monospace;font-weight:500;color:var(--dim);margin-right:6px;font-size:12px}
+.wrap,.cover,.sect{max-width:1320px;margin:0 auto;padding-left:max(3vw,16px);padding-right:max(3vw,16px)}
+/* 표지 */
+.cover{padding-top:9vh;padding-bottom:7vh;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:5vw;align-items:end;border-bottom:1px solid var(--line)}
+.cover .eb{font-size:13px;color:var(--mute);display:flex;gap:10px;align-items:center;margin-bottom:22px}.cover .eb i{width:22px;height:1px;background:var(--hi);display:block}
+.cover h1{margin:0;font-size:clamp(32px,4.2vw,58px);line-height:1.18;font-weight:700;letter-spacing:-.03em}
+.cover .lead{margin:22px 0 0;color:#c3c8ce;font-size:clamp(15px,1.15vw,17px);max-width:40em}
+.meta{margin:0;display:grid;grid-template-columns:92px minmax(0,1fr);border-top:1px solid #3a3f46}
+.meta dt,.meta dd{margin:0;padding:11px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.meta dt{color:var(--dim)}.meta dd{color:#d5d9de}
+.sum{max-width:1320px;margin:0 auto;padding:5vh max(3vw,16px) 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.sum div{padding:18px 22px 22px 0;border-top:2px solid #e9ecef;margin-right:22px}
+.sum b{display:block;font-size:16px;line-height:1.45;margin:8px 0 6px;letter-spacing:-.02em}
+.sum p{margin:0;color:var(--mute);font-size:13.5px}
+.sum span{font:500 12px "IBM Plex Mono",monospace;color:var(--dim)}
+/* 절 머리 */
+.sect{padding-top:11vh}
+.sh{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:0 18px;align-items:baseline;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.sh .n{font:500 13px "IBM Plex Mono",monospace;color:var(--hi)}
+.sh h2{margin:0;font-size:clamp(22px,2.1vw,30px);font-weight:700;letter-spacing:-.025em}
+.sh p{grid-column:2/4;margin:6px 0 0;color:var(--mute);font-size:14px;max-width:62em}
+.sh .r{font-size:12.5px;color:var(--dim)}
+.fade{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}.fade.in{opacity:1;transform:none}
+/* 시연 아래 조작줄 */
+.dock{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0;margin-top:16px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--bg2)}
+.dock button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:10px 12px 11px;border-right:1px solid var(--line);text-align:left;transition:background .2s,color .2s;position:relative}
+.dock button:last-child{border-right:0}
+.dock button small{font-size:11.5px;color:var(--dim)}.dock button span{font-size:13.5px;font-weight:600;color:#cdd2d8}
+.dock button:hover{background:#ffffff08}
+.dock button[aria-pressed=true]{background:#e9ecef}.dock button[aria-pressed=true] span{color:#0c0e11}.dock button[aria-pressed=true] small{color:#5b626b}
+.dock button[aria-pressed=true]::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--ac)}
+.dock button:active{transform:translateY(1px)}
+.under{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:12px}
+.auto,.ghostbtn{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border-radius:5px;border:1px solid #3a3f46;font-size:13.5px;font-weight:600;color:#dfe3e7;transition:background .2s,border-color .2s}
+.auto svg,.ghostbtn svg{width:12px;height:12px}
+.auto:hover,.ghostbtn:hover{border-color:#6a717a;background:#ffffff08}.auto:active,.ghostbtn:active{transform:translateY(1px)}
+.auto[aria-pressed=true]{background:#e9ecef;color:#0c0e11;border-color:#e9ecef}
+.prog{flex:1 1 200px;height:2px;background:#22272d;overflow:hidden}.prog i{display:block;height:100%;width:0;background:#e9ecef}
+.kbd{font-size:12px;color:var(--dim)}.kbd kbd{font:500 11px "IBM Plex Mono",monospace;border:1px solid #3a3f46;border-bottom-width:2px;border-radius:3px;padding:0 5px;color:#aab1b8;margin:0 2px}
+.hint{width:100%;margin:0;font-size:13.5px;color:#cfd4d9}.hint:not(:empty)::before{content:"조작";display:inline-block;font-size:11.5px;font-weight:600;color:#0c0e11;background:var(--ac);border-radius:3px;padding:0 6px;margin-right:8px;vertical-align:1px}
+.credit{width:100%;font-size:13.5px;color:var(--mute);margin:0}.credit:empty{display:none}
+/* 사례 파일 + 도면 */
+.eng{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px}
+.eng .bp{grid-column:1/-1}
+.casefile{border:1px solid var(--line);border-radius:6px;background:var(--bg2);display:flex;flex-direction:column;min-height:330px}
+.cf-empty{padding:28px;color:var(--mute);font-size:14px}
+.cf-hd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;padding:16px 20px 12px}
+.cf-hd .cf-no{display:block;font:500 11.5px "IBM Plex Mono",monospace;color:var(--ac)}.cf-hd b{font-size:17px;letter-spacing:-.02em}.cf-hd .cf-pr{grid-column:1/-1;color:var(--mute);font-size:13.5px}
+.cf-tabs{display:flex;gap:0;padding:0 20px;border-bottom:1px solid var(--line)}
+.cf-tabs button{padding:9px 14px 10px;font-size:13.5px;color:var(--mute);border-bottom:2px solid transparent;margin-bottom:-1px}
+.cf-tabs button[aria-selected=true]{color:#fff;border-color:#fff;font-weight:600}.cf-tabs button:hover{color:#fff}
+.cf-body{padding:16px 20px 20px;font-size:14px;animation:cfIn .3s ease both}
+@keyframes cfIn{from{opacity:0}}
+.cf-dl{margin:0;display:grid;grid-template-columns:86px minmax(0,1fr)}
+.cf-dl dt,.cf-dl dd{margin:0;padding:9px 0;border-bottom:1px solid #1c2025}.cf-dl dt{color:var(--dim);font-size:13px}.cf-dl dd{color:#dde1e5}
+.cf-flow{list-style:none;margin:0;padding:0;counter-reset:f}
+.cf-flow li{display:grid;grid-template-columns:34px minmax(0,1fr);padding:8px 0;border-bottom:1px solid #1c2025;color:#dde1e5}
+.cf-flow i{font:normal 500 12px "IBM Plex Mono",monospace;color:var(--dim);padding-top:2px}
+.cf-tb{width:100%;border-collapse:collapse;font-size:13px}
+.cf-tb th{text-align:left;font-weight:500;color:var(--dim);font-size:12px;padding:0 10px 8px 0;border-bottom:1px solid #2a2f35}
+.cf-tb td{padding:9px 10px 9px 0;border-bottom:1px solid #1c2025;vertical-align:top;color:#dde1e5}
+.cf-tb td:first-child{color:var(--mute);white-space:nowrap}.cf-tb td:last-child{width:34%;color:var(--mute)}
+.cf-tb a{color:#cfd4d9;text-underline-offset:3px;text-decoration-color:#4a5058}.cf-tb a:hover{color:#fff}
+.st{display:inline-block;font-size:11px;font-weight:600;border-radius:3px;padding:0 5px;margin-right:4px;vertical-align:1px}
+.st-v{background:#1f3a2a;color:#8fd6a8}.st-s{background:#3a3220;color:#e3c27a}.st-o{background:#1f2e45;color:#8db8ea}
+.cf-so{margin:0;padding:0;list-style:none}
+.cf-so li{padding:9px 0 9px 18px;border-bottom:1px solid #1c2025;position:relative;color:#dde1e5}
+.cf-so li::before{content:"";position:absolute;left:2px;top:17px;width:6px;height:1px;background:var(--mute)}
+.cf-so li:last-child{color:#fff}.cf-so li:last-child::before{background:var(--ac);height:2px}
+.cf-legend{margin-top:auto;padding:10px 20px;border-top:1px solid var(--line);font-size:12px;color:var(--dim);display:flex;gap:14px;flex-wrap:wrap}
+/* 비교표 */
+.tblw{overflow-x:auto;border:1px solid var(--line);border-radius:6px}
+#bench{width:100%;min-width:1080px;border-collapse:collapse;font-size:13.5px}
+#bench th{position:sticky;top:0;text-align:left;font-weight:600;font-size:12.5px;color:var(--mute);background:var(--bg2);padding:12px 14px;border-bottom:1px solid #2f343a}
+#bench td{padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top;color:#d5d9de}
+#bench td:first-child{white-space:nowrap}#bench td:first-child b{display:block;color:#fff;font-weight:600}#bench td:first-child small{color:var(--dim);font-size:12.5px}
+#bench td:last-child{color:#fff;background:#ffffff05}
+#bench tbody tr{cursor:pointer;transition:background .15s}#bench tbody tr:hover{background:#ffffff08}
+#bench tbody tr.on{background:#ffffff0d;box-shadow:inset 3px 0 0 var(--ac)}
+#bench tr:last-child td{border-bottom:0}
+.tnote{margin:10px 0 0;font-size:12.5px;color:var(--dim)}
+/* 시사점 */
+.finds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid #3a3f46}
+.find{padding:24px 28px 26px 0;border-bottom:1px solid var(--line)}
+.find:nth-child(odd){border-right:1px solid var(--line)}.find:nth-child(even){padding-left:28px}
+.find .k{font:500 12px "IBM Plex Mono",monospace;color:var(--hi)}
+.find h3{margin:6px 0 10px;font-size:19px;line-height:1.4;letter-spacing:-.02em}
+.find p{margin:0;color:#c3c8ce;font-size:14px}
+.find .ev{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.find .ev button{font-size:12.5px;color:#cfd4d9;border:1px solid #33383f;border-radius:4px;padding:3px 9px}.find .ev button:hover{border-color:#8a9199;color:#fff}
+.find .us{margin-top:14px;padding-top:12px;border-top:1px dashed #2f343a;font-size:13.5px;color:#e9ecef}.find .us b{color:var(--hi);font-weight:600;margin-right:8px;font-size:12.5px}
+/* 우리 서비스 */
+.svc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center;padding:28px 30px;border:1px solid #3a3f46;border-radius:6px;background:linear-gradient(90deg,#16191e,#0f1115)}
+.svc h3{margin:0 0 8px;font-size:21px;letter-spacing:-.02em}.svc p{margin:0;color:#c3c8ce;font-size:14.5px}
+.svc ul{margin:12px 0 0;padding:0;list-style:none;display:flex;gap:8px;flex-wrap:wrap}.svc li{font-size:12.5px;color:#cfd4d9;border:1px solid #33383f;border-radius:4px;padding:3px 9px}
+.svc a{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 20px;border-radius:5px;background:#e9ecef;color:#0c0e11;text-decoration:none;font-weight:700;font-size:14.5px}
+.svc a:hover{background:#fff}.svc a svg{width:16px;height:16px}
+/* 출처 */
+footer{max-width:1320px;margin:13vh auto 0;padding:28px max(3vw,16px) 46px;border-top:1px solid var(--line);font-size:12.5px;color:var(--dim)}
+footer h4{margin:0 0 12px;font-size:13px;color:var(--mute);font-weight:600}
+.refs{margin:0 0 22px;padding:0;list-style:none;columns:2;column-gap:40px}
+.refs li{break-inside:avoid;display:grid;grid-template-columns:28px minmax(0,1fr);padding:3px 0}
+.refs li i{font:normal 500 11.5px "IBM Plex Mono",monospace;color:#4f565e;padding-top:1px}
+.refs a{color:#a8aeb5;text-decoration:none}.refs a:hover{color:#fff;text-decoration:underline}
+.refs small{color:#5d646c}
+footer p{margin:4px 0}
+@media(max-width:1000px){.cover{grid-template-columns:minmax(0,1fr)}.sum{grid-template-columns:minmax(0,1fr)}.eng{grid-template-columns:minmax(0,1fr)}.dock{grid-template-columns:repeat(4,minmax(0,1fr))}.dock button:nth-child(4){border-right:0}.dock button:nth-child(-n+4){border-bottom:1px solid var(--line)}
+  .finds{grid-template-columns:minmax(0,1fr)}.find:nth-child(odd){border-right:0}.find:nth-child(even){padding-left:0}.refs{columns:1}.svc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){nav.top .links{display:none}.dash{grid-template-columns:minmax(0,1fr)}.clu,.cid{border-radius:10px}.sh{grid-template-columns:minmax(0,1fr)}.sh p{grid-column:1}.sh .r{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fade{opacity:1;transform:none}}
+/* 로고 */
+.lg{display:inline-flex;align-items:center;gap:6px;color:#e9ecef;vertical-align:-3px;margin-right:8px}
+.lg i{display:inline-grid;place-items:center;width:20px;height:20px}.lg svg{width:100%;height:100%}
+.lg .lg-zeekr,.lg .lg-xiaomi{width:18px;height:18px}.lg .lg-liauto{width:26px}
+.lg.big{gap:8px;margin:0}.lg.big i{width:40px;height:40px;border:1px solid #2f343a;border-radius:6px;padding:8px;background:#0c0e11}.lg.big .lg-liauto{width:52px}
+.lg.sm{margin-right:6px;vertical-align:-2px}.lg.sm i{width:14px;height:14px}.lg.sm .lg-liauto{width:18px}
+.dock .lg{margin:0 0 4px}.dock .lg i{width:18px;height:18px}.dock .lg .lg-liauto{width:24px}
+.dock button[aria-pressed=true] .lg{color:#0c0e11}
+.bc{display:flex;align-items:center;gap:4px}
+.brands{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}.brands span{display:inline-flex;align-items:center;font-size:13px;color:#d5d9de}
+.find .ev .lg{margin-right:6px}.find .ev .lg i{width:14px;height:14px}.find .ev .lg .lg-liauto{width:18px}
+/* ── cockpit ── */
+.rig{will-change:transform}
+.dash{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.22fr);gap:6px;padding:10px;border-radius:22px;background:linear-gradient(180deg,#16191d,#07080a);box-shadow:0 0 0 1px #262b31,0 1px 0 #3a4048 inset,0 40px 80px -40px #000}
+.dash::after{content:"";position:absolute;inset:10px;border-radius:14px;pointer-events:none;background:linear-gradient(112deg,#ffffff0d 0%,transparent 28%,transparent 70%,#ffffff06 100%)}
+.scr{position:relative;overflow:hidden;background:#030405;aspect-ratio:16/8.4;color:#e8edf2;font-family:Inter,"Noto Sans KR",sans-serif}
+.clu{border-radius:12px 4px 4px 12px;aspect-ratio:auto}.cid{border-radius:4px 12px 12px 4px}
+.clu svg.g{position:absolute;inset:0;width:100%;height:100%}
+.wall{position:absolute;inset:0;opacity:0;transition:opacity .8s}
+.wall.on{opacity:1}
+.wall .chr{position:absolute;left:50%;bottom:19%;height:50%;transform:translateX(-50%)}
+.wall .chr svg{height:100%;width:auto;filter:drop-shadow(0 6px 18px #000)}
+.wall .glow{position:absolute;inset:0;background:radial-gradient(28% 50% at 50% 62%,color-mix(in srgb,var(--ac) 45%,transparent),transparent 70%)}
+.wall .streak{position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 46px,color-mix(in srgb,var(--ac) 16%,transparent) 46px 47px);mask:radial-gradient(40% 70% at 50% 60%,#000,transparent)}
+.lane{transition:opacity .6s}
+.cid .sb{position:absolute;inset:0 0 auto;height:9%;display:flex;align-items:center;gap:12px;padding:0 3.2%;font-size:clamp(9px,.85vw,12px);color:#aeb7c1;z-index:6}
+.cid .sb .sp{flex:1}
+.cid .sb svg{width:14px;height:14px}
+.stage{position:absolute;inset:9% 0 13%}
+.scene{position:absolute;inset:0;animation:in .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.clim{position:absolute;inset:auto 0 0;height:13%;display:grid;grid-template-columns:auto 1fr auto auto auto 1fr auto;align-items:center;gap:2.4%;padding:0 3%;border-top:1px solid #ffffff12;background:#07090b;font-size:clamp(9px,.9vw,13px);color:#aeb7c1;z-index:6}
+.clim b{font:300 clamp(14px,1.6vw,22px) Inter,sans-serif;color:#fff}
+.clim .t{display:flex;align-items:baseline;gap:6px}
+.clim svg{width:clamp(14px,1.4vw,20px);height:clamp(14px,1.4vw,20px)}
+.clim .on{color:var(--ac)}
+.lock{position:absolute;inset:0;z-index:8;display:none;place-items:center;text-align:center;background:#000c;backdrop-filter:blur(8px)}
+.lock b{display:block;font-size:clamp(14px,1.6vw,20px);font-weight:600}.lock span{color:#9aa3ad;font-size:clamp(11px,1.1vw,14px)}
+.locked .lock{display:grid}
+.note{position:absolute;left:50%;bottom:5%;transform:translate(-50%,12px);opacity:0;z-index:7;display:flex;align-items:center;gap:10px;background:#1b2027ee;border:1px solid #ffffff1a;backdrop-filter:blur(10px);color:#e8edf2;font-size:clamp(11px,1.05vw,14px);padding:8px 14px;border-radius:12px;white-space:nowrap;transition:all .35s}
+.note::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ac)}
+.note.on{opacity:1;transform:translate(-50%,0)}
+.bootAll{position:absolute;inset:10px;border-radius:14px;z-index:20;background:#000;display:grid;place-items:center;overflow:hidden;animation:fadeIn .3s both}
+.bootAll.out{animation:fadeOut .6s both}
+.bootAll .who{height:52%;animation:rise2 1.2s cubic-bezier(.2,.8,.2,1) both}
+.bootAll .who svg{height:100%;width:auto}
+.bootAll .nm{position:absolute;bottom:14%;left:0;right:0;text-align:center;font:500 clamp(10px,1vw,13px) Inter,sans-serif;letter-spacing:.5em;color:#cfd6de;animation:fadeIn .8s .6s both}
+.bootAll .sweep{position:absolute;inset:0;background:linear-gradient(100deg,transparent 42%,color-mix(in srgb,var(--ac) 60%,transparent) 50%,transparent 58%);animation:sw 1.3s .2s ease-out both}
+.bootAll .hz{position:absolute;left:10%;right:10%;top:72%;height:1px;background:linear-gradient(90deg,transparent,var(--ac),transparent);animation:fadeIn 1s .3s both}
+@keyframes fadeIn{from{opacity:0}}@keyframes fadeOut{to{opacity:0}}
+@keyframes rise2{from{opacity:0;transform:translateY(18%) scale(.9);filter:blur(8px)}}
+@keyframes sw{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.keys{display:flex;justify-content:center;gap:10px;margin-top:12px}
+.keys button{min-width:92px;min-height:36px;border-radius:8px;background:linear-gradient(#22262b,#101215);color:#c9d0d8;font:500 12px Inter,"Noto Sans KR",sans-serif;letter-spacing:.04em;box-shadow:0 2px 0 #000,inset 0 1px 0 #3a4048}
+.keys button:active{transform:translateY(1px)}
+/* ── 브랜드별 실제 화면 구성 (시승 영상·보도 사진 참고) ── */
+.dash[data-skin]:not([data-skin=gen]) .cid .sb{display:none}
+.dash[data-skin=ts] .clim,.dash[data-skin=zk] .clim,.dash[data-skin=hw] .clim,.dash[data-skin=li] .clim,.dash[data-skin=nio] .clim,.dash[data-skin=mi] .clim{display:none}
+.dash[data-skin]:not([data-skin=gen]):not([data-skin=hy]) .stage{inset:0}
+.dash[data-skin=hy] .stage{inset:0 0 13%}
+.stage button{font:inherit;color:inherit}
+.cluOv{position:absolute;inset:0;z-index:3;opacity:0;pointer-events:none;transition:opacity .7s}
+.cluOv.on{opacity:1}
+.cluOff{background:#000;display:grid;place-items:center;text-align:center;color:#6b737c;font-size:clamp(10px,1vw,13px)}
+.cluOff b{display:block;color:#aeb7c1;font-weight:500;letter-spacing:.2em;font-size:clamp(10px,1vw,12px);margin-bottom:6px}
+.cluZk{background:#000;display:grid;align-items:center}
+.cluZk .strip{margin:0 6%;height:46%;border-radius:10px;background:linear-gradient(180deg,#0b1626,#060b13);border:1px solid #16263b;display:grid;grid-template-columns:1fr 1.2fr 1fr;align-items:center;padding:0 5%;color:#dbe6f2;font-family:Inter,sans-serif}
+.cluZk .sp{font-size:clamp(26px,3.6vw,52px);font-weight:200;line-height:1}.cluZk small{display:block;color:#7f93a8;font-size:clamp(8px,.8vw,11px)}
+.cluZk .tp{display:grid;grid-template-columns:1fr auto 1fr;gap:2px 8px;align-items:center;font-size:clamp(8px,.85vw,11px);color:#9fb3c8;text-align:center}
+.cluLi{background:#000;display:grid;place-items:center}
+.cluLi .wheel{width:56%;aspect-ratio:2.4;border-radius:14px;background:linear-gradient(#15171b,#0b0c0e);border:1px solid #2a2d33;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6%;padding:0 7%;color:#e6e8ec;font-family:Inter,sans-serif}
+.cluLi .wheel b{font:200 clamp(20px,2.8vw,40px) Inter}.cluLi small{display:block;color:#7b8590;font-size:clamp(8px,.8vw,11px)}
+.cluLi .hud{position:absolute;top:10%;left:22%;right:22%;text-align:center;font-size:clamp(9px,.9vw,12px);color:#8bd6ff;letter-spacing:.08em}
+.cluMi{background:linear-gradient(180deg,#0a0b0d 0 52%,#000 52%)}
+.cluMi .band{position:absolute;left:4%;right:4%;top:30%;height:17%;border-radius:999px;background:linear-gradient(90deg,#05080c,#0b1420 50%,#05080c);box-shadow:0 0 24px #1a6fd666,inset 0 0 0 1px #1a3a5c;display:flex;align-items:center;justify-content:space-between;padding:0 4%;color:#d7e8ff;font-family:Inter,sans-serif;font-size:clamp(9px,.95vw,13px)}
+.cluMi .band b{font:300 clamp(16px,1.9vw,26px) Inter;color:#fff}
+.cluMi .cap{position:absolute;left:0;right:0;top:60%;text-align:center;color:#59616b;font-size:clamp(9px,.85vw,11px)}
+.wall .chr{position:absolute;inset:0}
+.wall .chr .a1,.wall .chr .a2{position:absolute;top:46%;width:22%;height:46%;opacity:.5;mask:radial-gradient(closest-side,#000 55%,transparent);-webkit-mask:radial-gradient(closest-side,#000 55%,transparent)}
+.wall .chr .a1{left:1%}.wall .chr .a2{right:1%}
+.wall .chr img{width:100%;height:100%;object-fit:cover}.wall .chr .sv svg{width:100%;height:100%}
+/* NOMI: 대시보드 위 얼굴 */
+.nomi{position:absolute;left:62%;top:-34px;width:62px;height:40px;z-index:30;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s;pointer-events:none}
+.dash[data-skin=nio] .nomi{opacity:1;transform:none}
+.nomi .dome{position:absolute;inset:0;border-radius:40px 40px 6px 6px;background:radial-gradient(circle at 40% 30%,#3a3e45,#0d0f12 70%);box-shadow:0 6px 18px #000,inset 0 1px 0 #ffffff30;transform:rotateY(var(--rot,0));transition:transform .7s cubic-bezier(.3,1.4,.5,1);display:flex;gap:10px;justify-content:center;align-items:center;padding-top:6px}
+.nomi i{width:11px;height:15px;border-radius:40%;background:var(--ac);box-shadow:0 0 10px var(--ac);transition:all .3s}
+.nomi[data-mood="1"] i{height:6px;border-radius:50% 50% 0 0}
+/* 현대 ccNC */
+.hy{position:absolute;inset:0;background:#0d1426;color:#e9eef7;font-family:"Noto Sans KR",Inter,sans-serif;transition:background .6s}
+.hy .top{position:absolute;inset:0 0 auto;height:15%;display:flex;align-items:center;justify-content:space-between;padding:0 3%;font-size:clamp(10px,1.15vw,15px)}
+.hy .top .tm{font:300 clamp(14px,1.9vw,26px) Inter,sans-serif}
+.hy .bk{padding:4px 10px;border-radius:8px;background:#ffffff14}
+.hy .cards{position:absolute;inset:16% 2% 4%;display:grid;grid-template-columns:repeat(6,1fr);gap:1.4%}
+.hy .c{position:relative;border-radius:10px;background:linear-gradient(180deg,#1a2541,#121a30);border:1px solid #ffffff0f;overflow:hidden;padding:0;display:flex;flex-direction:column;justify-content:flex-end;text-align:left;transition:transform .2s}
+.hy .c:hover{transform:translateY(-3px)}.hy .c:active{transform:scale(.97)}
+.hy .c svg.i{position:absolute;left:9%;top:7%;width:22%;height:auto;color:#cfd8ea}
+.hy .c .lb{display:block;padding:9% 9% 10%;font-size:clamp(9px,1vw,13px)}
+.hy .c .lb small{display:block;color:#8f9bb3;font-size:.8em;margin-top:3px}
+.hy .c.th{background:var(--lb)}
+.hy .c .ar{position:absolute;inset:0 0 auto;height:66%;overflow:hidden}
+.hy .c .ar img{width:100%;height:100%;object-fit:cover;object-position:top}
+.hy .c .ar .sv{display:grid;place-items:center;height:100%;background:radial-gradient(70% 70% at 50% 60%,#ffffff22,transparent)}.hy .c .ar .sv svg{height:84%;width:auto}
+.hy .c.th .lb{background:var(--lb)}
+.hy .set{position:absolute;inset:16% 4% 4%;display:grid;gap:3%;align-content:start}
+.hy .srow{display:grid;grid-template-columns:auto 1fr auto auto;gap:14px;align-items:center;padding:1.6% 2%;border-radius:12px;background:#ffffff08;border:1px solid #ffffff10;font-size:clamp(10px,1.05vw,14px)}
+.hy .srow.sel{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 10%,transparent)}
+.hy .srow .th{width:clamp(44px,5vw,70px);aspect-ratio:1.4;border-radius:8px;overflow:hidden;display:grid;place-items:center}.hy .srow .th img{width:100%;height:100%;object-fit:cover}.hy .srow .th .sv svg{height:80%;width:auto}
+.hy .srow small{display:block;color:#8f9bb3;font-size:.82em}.hy .srow .pr{color:#aeb7c1;font-size:.9em;min-width:5.5em;text-align:right}
+/* 테슬라 */
+.ts{position:absolute;inset:0;display:grid;grid-template-columns:35% 1fr;grid-template-rows:1fr 10.5%;background:#121314;color:#e8e9eb;font-family:Inter,"Noto Sans KR",sans-serif}
+.ts .veh{position:relative;background:#18191b;overflow:hidden}
+.ts .veh .hd{position:absolute;left:5%;top:4%;right:5%;display:flex;justify-content:space-between;font-size:clamp(9px,.95vw,13px);color:#9a9ca1}
+.ts .veh .hd b{color:#fff;letter-spacing:.1em;font-weight:600}
+.ts .veh .car{position:absolute;left:4%;right:4%;top:24%;height:42%;transition:color .6s}
+.ts .veh .lab{position:absolute;font-size:clamp(8px,.8vw,11px);color:#c9cbcf;text-align:center;line-height:1.2;padding:4px;border-radius:6px}.ts .veh .lab:hover{background:#ffffff12}
+.ts .veh .belt{position:absolute;left:6%;right:6%;bottom:4%;height:15%;border-radius:8px;background:#222326;display:flex;align-items:center;gap:8px;padding:0 5%;font-size:clamp(8px,.8vw,11px);color:#d0d2d6}
+.ts .app{position:relative;padding:2.6% 2.6% 0;display:grid;grid-template-rows:1fr auto;gap:3%}
+.ts .panel{background:#222326;border-radius:10px;padding:3% 3.4%;position:relative;overflow:hidden}
+.ts .tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:1.4%;padding-bottom:2.4%}
+.ts .tile{position:relative;aspect-ratio:1.15;border-radius:8px;overflow:hidden;display:flex;align-items:flex-end;padding:6%;font-size:clamp(8px,.78vw,11px);color:#fff;font-weight:500;text-align:left;transition:transform .25s,box-shadow .25s}
+.ts .tile:hover{transform:translateY(-2px)}.ts .tile.sel{transform:translateY(-3px);box-shadow:0 0 0 2px #fff}
+.ts .dock{grid-column:1/3;display:flex;align-items:center;gap:2%;padding:0 2.2%;background:#0b0b0c;color:#d7d9dc;font-size:clamp(10px,1.05vw,14px)}
+.ts .dock button{padding:2px 6px;border-radius:6px;font-size:1.2em}.ts .dock button:hover{background:#ffffff14}
+.ts .dock svg{width:clamp(14px,1.5vw,20px);height:clamp(14px,1.5vw,20px)}
+.ts .dock .t{font:300 clamp(14px,1.6vw,22px) Inter,sans-serif;color:#fff}
+.ts .dock .ap{width:clamp(18px,1.9vw,26px);height:clamp(18px,1.9vw,26px);border-radius:6px}
+.ts .modal{position:absolute;left:12%;right:12%;top:10%;bottom:8%;background:#2b2c2f;border-radius:12px;padding:3% 4%;box-shadow:0 20px 60px #000c;display:grid;grid-template-rows:auto auto 1fr auto;gap:5%;font-size:clamp(9px,.95vw,13px);animation:in .35s both;z-index:5}
+.ts .sel2{background:#1b1c1e;border:1px solid #3a3b3f;border-radius:6px;padding:6px 10px;display:flex;justify-content:space-between}
+.ts .chips{display:flex;gap:6px;flex-wrap:wrap}.ts .chips button{padding:5px 9px;border-radius:6px;background:#1b1c1e;color:#c9cbcf}.ts .chips button.on{background:#e8e9eb;color:#111}
+.ts .btns{display:grid;grid-template-columns:1fr 1fr;gap:3%}.ts .btns button{text-align:center;padding:8px;border-radius:8px;background:#3a3b3f}.ts .btns button.p{background:#3e6ae1;color:#fff}
+.ts .full{position:absolute;inset:0 0 10.5% 0;z-index:4;background:#0b0c0d;display:grid;place-items:center;text-align:center;animation:in .4s both;width:100%;cursor:pointer}
+/* 화웨이 하모니OS */
+.hw{position:absolute;inset:0;display:grid;grid-template-rows:7% 1fr 15%;color:#fff;font-family:Inter,"Noto Sans KR",sans-serif;background:radial-gradient(120% 80% at 70% 120%,#7fe0ff 0,#2f9bd6 30%,#155f9e 60%,#0c3466 100%)}
+.hw .st{display:flex;align-items:center;gap:12px;padding:0 3%;font-size:clamp(8px,.85vw,11px);color:#ffffffc0}
+.hw .body{display:grid;grid-template-columns:1fr 1.25fr;gap:3%;padding:1% 3%}
+.hw .col{display:grid;gap:4%;align-content:start}
+.hw .wg{border-radius:16px;background:#ffffff26;backdrop-filter:blur(12px);border:1px solid #ffffff35;padding:6% 7%;font-size:clamp(9px,.95vw,13px)}
+.hw .wg .big{font:200 clamp(26px,3.6vw,50px)/1 Inter}
+.hw .row2{display:flex;gap:6px;flex-wrap:wrap;margin-top:6%}
+.hw .btnp{background:#fff;color:#0c3466}.hw .btnp.ghost{background:#ffffff26;color:#fff}
+.hw .vid{display:flex;align-items:center;gap:12px;padding:5% 6%;border-radius:16px;background:linear-gradient(135deg,#0b1f3a,#163e6e);border:1px solid #ffffff35;cursor:grab;touch-action:none;user-select:none;font-size:clamp(10px,1vw,13px)}
+.hw .vid .pl{width:clamp(22px,2.6vw,36px);display:block}.hw .vid small{display:block;color:#bfe3ff}
+.hw .tgt{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.hw .tgt button{padding:7% 4%;border-radius:12px;background:#ffffff1f;border:1px dashed #ffffff60;font-size:clamp(9px,.9vw,12px)}
+.hw .tgt button.on{background:#fff;color:#0c3466;border-style:solid}.hw .tgt button.hov{background:#ffffff55}
+.hw .dock{display:flex;justify-content:center;align-items:center;gap:2.4%;margin:0 18% 2%;border-radius:22px;background:#ffffff2e;backdrop-filter:blur(10px)}
+.hw .dock span{width:clamp(22px,2.6vw,36px);aspect-ratio:1;border-radius:28%}
+/* 리오토 Li OS */
+.li{position:absolute;inset:0;display:grid;grid-template-columns:.85fr 1.15fr;gap:1.4%;padding:2.4%;background:#0d0e10;color:#e6e8ec;font-family:Inter,"Noto Sans KR",sans-serif}
+.li .lp,.li .rp{border-radius:14px;background:#17181b;padding:4%;position:relative;overflow:hidden}
+.li .pk{position:absolute;right:6%;top:4%;font:600 clamp(18px,2.4vw,32px) Inter;color:#51cf66}
+.li .lcar{width:100%;margin-top:10%}
+.li .qr{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6%}
+.li .qr button{padding:8% 4%;border-radius:10px;background:#232428;font-size:clamp(9px,.9vw,12px)}.li .qr button.on{background:#e6e8ec;color:#111}
+.li .rp{display:grid;grid-template-rows:auto 1fr auto;gap:4%}
+.li .pg{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.li .po{aspect-ratio:.7;border-radius:6px;display:flex;align-items:flex-end;padding:7%;font-size:clamp(7px,.72vw,10px);text-align:left;border:1px solid #ffffff14;transition:transform .2s,border-color .2s}.li .po:hover{border-color:#ffffff40}.li .po b{display:block;font-weight:600;color:#f1f3f5}.li .po small{display:block;color:#9aa1a9;font-size:.85em}.li .po:hover{transform:translateY(-2px)}
+.li .frc{display:grid;grid-template-columns:auto 1fr auto;gap:4%;align-items:center;border-radius:12px;background:#0f1012;padding:3% 4%}
+.li .pm{display:flex;gap:6px}.li .pm button{width:clamp(28px,2.8vw,38px);aspect-ratio:1;border-radius:50%;background:#232428;font-size:1.2em}
+/* NIO */
+.nio{position:absolute;inset:0;display:grid;grid-template-columns:22% 1fr;background:#f4f6f8;color:#1c2530;font-family:Inter,"Noto Sans KR",sans-serif}
+.nio .nav{display:grid;align-content:start;gap:2px;padding:6% 6%;background:#eceff3;font-size:clamp(9px,.95vw,13px)}
+.nio .nav span{padding:9% 10%;border-radius:8px;color:#58636f}.nio .nav span.on{background:#fff;color:#1c2530;font-weight:600}
+.nio .mn{padding:4% 5%;font-size:clamp(10px,1vw,13px)}
+.nio .h6{color:#7b8590}
+.nio .seg{background:#e6eaee}.nio .seg button{color:#58636f}.nio .seg button.on{background:#1c2530;color:#fff}
+.nio .cmds{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.nio .cmds button{text-align:left;padding:7px 10px;border-radius:10px;background:#fff;box-shadow:0 1px 3px #1c253014;color:#1c2530}.nio .cmds button:hover{background:#e9f7ee}
+.nio .ans{margin-top:4%;padding:8px 12px;border-radius:10px;background:#1c2530;color:#fff;min-height:2.4em}
+.nio .sw{display:flex;gap:8px;margin-top:6px}.nio .sw button{width:26px;height:26px;border-radius:50%;box-shadow:0 0 0 2px #fff,0 0 0 3px #d0d6dc}
+/* 샤오미 HyperOS */
+.mi{position:absolute;inset:0;display:grid;grid-template-rows:7% 1fr 12%;background:#eef1f5;color:#1f2329;font-family:Inter,"Noto Sans KR",sans-serif}
+.mi .st{display:flex;align-items:center;gap:12px;padding:0 3%;font-size:clamp(8px,.85vw,11px);color:#6b7480}
+.mi .cds{display:grid;grid-template-columns:.8fr 1fr 1.15fr;gap:1.6%;padding:0 2.4%;min-height:0}
+.mi .cd{border-radius:16px;background:#fff;box-shadow:0 2px 10px #1f232912;padding:4% 5%;position:relative;overflow:hidden;font-size:clamp(9px,.9vw,12px);min-height:0}
+.mi .cd .h6{color:#7b8590}
+.mi .topcar{height:56%;display:block;margin:4% auto}
+.mi .row3{display:flex;gap:6px;justify-content:center}.mi .row3 button{padding:5px 10px;border-radius:999px;background:#eef1f5}
+.mi .map{padding:0}.mi .map svg{position:absolute;inset:0;width:100%;height:100%}
+.mi .eta{position:absolute;left:6%;right:6%;bottom:6%;background:#fff;border-radius:12px;padding:6px 10px;box-shadow:0 4px 14px #1f232926}.mi .eta small{display:block;color:#7b8590}
+.mi .rows .row{border-color:#eef1f5;padding:clamp(2px,.35vw,5px) 0}.mi .rows .row small{display:none}.mi .tg{background:#d5dae0}
+.mi .bar2{display:flex;justify-content:center;gap:10px;align-items:center}
+.mi .bar2 button{padding:7px 14px;border-radius:999px;background:#fff;box-shadow:0 1px 4px #1f232914;font-size:clamp(9px,.95vw,13px)}.mi .bar2 button:hover{background:#ff6900;color:#fff}
+/* 지커 */
+.zk{position:absolute;inset:0;display:grid;grid-template-rows:7% 1fr 12%;background:linear-gradient(180deg,#f3f6fa,#e2e8ef);color:#1e2632;font-family:Inter,"Noto Sans KR",sans-serif}
+.zk .st{display:flex;align-items:center;gap:10px;padding:0 3%;font-size:clamp(8px,.8vw,11px);color:#6a7686}
+.zk .main{position:relative;display:grid;grid-template-columns:1.25fr 1fr;gap:3%;padding:1% 3% 2%;min-height:0;overflow:hidden}
+.zk .scene3d{position:relative;border-radius:14px;overflow:hidden;background:radial-gradient(90% 70% at 50% 80%,#ffffff,#dfe7f0 60%,#cfd9e4)}
+.zk .scene3d svg{position:absolute;inset:auto 0 6%;width:100%;height:70%}
+.zk .mc{display:grid;gap:2.2%;align-content:start}
+.zk .m{display:flex;align-items:center;gap:10px;padding:3.2% 5%;border-radius:12px;background:#fff;box-shadow:0 2px 8px #1e263212;font-size:clamp(10px,1.05vw,14px);text-align:left;transition:all .35s}
+.zk .m svg{width:clamp(16px,1.6vw,22px);height:clamp(16px,1.6vw,22px);color:#5a6779;flex:none}
+.zk .m small{display:block;color:#7c8796;font-size:.8em}
+.zk .m.on{background:#1e2632;color:#fff;box-shadow:0 8px 22px #1e263233}.zk .m.on svg,.zk .m.on small{color:#c7d2e0}
+.zk .dk{display:flex;align-items:center;justify-content:space-between;padding:0 3%;background:#fbfcfd;border-top:1px solid #dde3ea;color:#4c5868;font-size:clamp(10px,1vw,13px)}
+.zk .dk svg{width:clamp(14px,1.4vw,19px);height:clamp(14px,1.4vw,19px)}
+.zk .dk b{font:400 clamp(13px,1.4vw,19px) Inter,sans-serif;color:#1e2632}.zk .dk button{padding:2px 6px;border-radius:6px}.zk .dk button:hover{background:#e6ebf1}
+.zk .pill{position:absolute;left:4%;top:5%;background:#ffffffd0;border-radius:999px;padding:4px 10px;font-size:clamp(8px,.85vw,11px);color:#3a4656}
+/* ── HMI scene parts ── */
+.ui{position:absolute;inset:0;padding:3% 3.4%}
+.h6{font:500 clamp(9px,.8vw,11px) Inter,"Noto Sans KR",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#7b8590}
+.ttl{font-weight:600;font-size:clamp(12px,1.25vw,17px)}
+.pane{border:1px solid #ffffff14;background:#ffffff05;border-radius:12px}
+.rows{display:grid}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:clamp(6px,.85vw,11px) 0;border-bottom:1px solid #ffffff0f;font-size:clamp(11px,1.05vw,14px)}
+.row small{display:block;color:#7b8590;font-size:.85em}
+.row .v{color:#cfd6de;font-variant-numeric:tabular-nums}
+.tg{flex:none;width:clamp(28px,2.6vw,38px);height:clamp(16px,1.45vw,21px);border-radius:999px;background:#2a3038;position:relative;transition:background .3s}
+.tg::after{content:"";position:absolute;top:2px;left:2px;width:calc(50% - 2px);aspect-ratio:1;border-radius:50%;background:#cfd6de;transition:transform .3s}
+.tg.on{background:var(--ac)}.tg.on::after{transform:translateX(calc(100% + 2px));background:#fff}
+.seg{display:flex;padding:3px;border-radius:10px;background:#ffffff0d;gap:3px}
+.seg span,.seg button{flex:1;text-align:center;padding:5px 8px;border-radius:8px;font-size:clamp(10px,.95vw,13px);color:#9aa3ad;transition:all .3s}
+.seg span.on,.seg button.on{background:#e8edf2;color:#0b0d10;font-weight:600}
+.num{font:200 clamp(40px,7vw,104px)/1 Inter,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.bar{height:3px;border-radius:2px;background:#ffffff14;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .9s cubic-bezier(.4,0,.2,1)}
+.btnp{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:9px;background:#e8edf2;color:#0b0d10;font-weight:600;font-size:clamp(10px,1vw,13px);transition:all .25s}
+.btnp.ac{background:var(--ac)}
+.sel{outline:1px solid var(--ac);background:color-mix(in srgb,var(--ac) 10%,transparent)}
+.mv{transition:all .6s cubic-bezier(.4,.1,.2,1)}
+/* ── engineering view ── */
+.bp{position:relative;border:1px solid #1d242c;border-radius:10px;background:#05080b;overflow:hidden}
+.bp svg{display:block;width:100%;height:auto}
+.bp .ln{fill:none;stroke:#4f5e6e;stroke-width:1}
+.bp .l2{fill:none;stroke:#2a3440;stroke-width:.8}
+.bp .l3{fill:none;stroke:#1a222b;stroke-width:.6}
+.bp .lb{font:500 9.5px "IBM Plex Mono",monospace;fill:#6d7c8c;letter-spacing:.02em}
+.bp .lbk{font:400 10px "Noto Sans KR",sans-serif;fill:#6d7c8c}
+.bp .dim{font:500 9px "IBM Plex Mono",monospace;fill:#8796a6}
+.bp .pt .ln,.bp .pt .fill{transition:stroke .5s,fill .5s,opacity .5s}
+.bp .pt .fill{fill:#4f5e6e;opacity:.08}
+.bp .pt.on .ln{stroke:var(--ac);filter:url(#gl)}
+.bp .pt.on .fill{fill:var(--ac);opacity:.18}
+.bp .cal line,.bp .cal polyline{stroke:#202932;stroke-width:.7;fill:none;transition:stroke .5s}
+.bp .cal circle{fill:#2a3440;transition:fill .5s}
+.bp .cal.on line,.bp .cal.on polyline{stroke:var(--ac)}.bp .cal.on circle{fill:var(--ac)}
+.bp .cal.on .lb{fill:#fff}.bp .cal.on .lbk{fill:#cfd6de}
+.bp .mvp{transition:transform .9s cubic-bezier(.4,.1,.2,1);transform-box:view-box}
+.ecn{border:1px solid #1d242c;border-radius:10px;background:#05080b;padding:14px 16px;font-size:13px;display:flex;flex-direction:column}
+.ecn .hd{display:flex;justify-content:space-between;font:500 10.5px "IBM Plex Mono",monospace;color:#6d7c8c;letter-spacing:.06em;padding-bottom:8px;border-bottom:1px solid #1d242c}
+.ecn ol{list-style:none;margin:6px 0 0;padding:0}
+.ecn li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;padding:8px 0;border-bottom:1px solid #12171d;opacity:.35;transition:opacity .4s}
+.ecn li.on{opacity:1}
+.ecn li code{font:500 10.5px "IBM Plex Mono",monospace;color:var(--ac)}
+.ecn li span{color:#cfd6de}.ecn li small{display:block;color:#7b8590;font-size:12px}
+.ecn .ft{margin-top:auto;padding-top:10px;font:400 10.5px "IBM Plex Mono",monospace;color:#4f5c69}
+</style>
+</head>
+<body>
+<div class="pbar" aria-hidden="true"><i id="pbar"></i></div>
+<nav class="top"><a class="logo" href="#top"><i></i>카포테인먼트 사례 벤치마크<small>중국뉴미디어문화II</small></a>
+  <div class="links"><a href="#demo"><b>01</b>사례 시연</a><a href="#compare"><b>02</b>비교표</a><a href="#findings"><b>03</b>시사점</a><a href="#service"><b>04</b>우리 서비스</a><a href="#refs-h">출처</a></div></nav>
+
+<header class="cover" id="top">
+  <div>
+    <div class="eb"><i></i>중국뉴미디어문화II · 카포테인먼트 조</div>
+    <h1>정차한 차 안에서<br>무엇을 하게 하는가</h1>
+    <p class="lead">현대차, 테슬라, 화웨이, 리오토, NIO, 샤오미, 지커가 양산차에 넣은 카포테인먼트 기능 8건을 같은 화면 틀에서 직접 조작해 비교했습니다. 각 사례는 제조사 자료, 보도, 공개 시승 영상, 매장 답사로 확인했고 근거의 수준을 따로 표시했습니다.</p>
+  </div>
+  <dl class="meta">
+    <dt>조사 대상</dt><dd><div class="brands" id="brands"></div></dd>
+    <dt>자료</dt><dd>오너스 매뉴얼·보도자료, 국내외 보도, 공개 시승 영상 6편, 지커 매장 답사(2026.11.22)</dd>
+    <dt>읽는 법</dt><dd>01에서 화면을 눌러 보고, 02 비교표와 03 시사점으로 정리합니다</dd>
+  </dl>
+</header>
+<section class="sum" aria-label="요약">
+  <div class="fade"><span>요약 1</span><b>8건 중 4건이 주차 상태에서만 동작합니다</b><p>화면 크기보다 정차 시간을 어떻게 쓰게 하느냐가 차별점이 되고 있습니다.</p></div>
+  <div class="fade"><span>요약 2</span><b>수익 방식은 유료 콘텐츠와 생태계 연동으로 갈립니다</b><p>현대차는 화면 테마를 유료 판매했고, 샤오미·화웨이는 집과 스마트폰을 차에 연결했습니다.</p></div>
+  <div class="fade"><span>요약 3</span><b>공통 약점은 기능까지 가는 경로입니다</b><p>지커 매장 답사에서 모드는 많지만 메뉴가 깊다는 의견이 나왔습니다. 우리 서비스는 1탭 진입과 하드키로 보완합니다.</p></div>
+</section>
+
+<section class="sect" id="demo"><div class="sh"><span class="n">01</span><h2>사례 시연</h2><span class="r">키보드 1~8 · ← → · 스페이스</span>
+  <p>아래 탭에서 사례를 고르고 화면을 직접 눌러 보세요. 오른쪽 아래 GEAR 키로 D를 선택하면 정차 전용 기능이 잠깁니다. 화면은 공개 자료를 참고해 다시 구성한 것으로, 각 사의 실제 소프트웨어가 아닙니다.</p></div></section>
+<main class="wrap">
+  <div class="rig">
+    <div class="dash" id="dash">
+      <div class="nomi" id="nomi" aria-hidden="true"><div class="dome"><i></i><i></i></div></div>
+      <section class="scr clu" aria-label="계기판">
+        <div class="wall" id="wall"><div class="glow"></div><div class="streak"></div><div class="chr" id="wallChr"></div></div>
+        <svg class="g" id="cluster" viewBox="0 0 720 378" aria-hidden="true"></svg>
+        <div class="cluOv cluOff" id="cluOff"><div><b>계기판 없음</b>모델 Y는 속도·기어를 중앙 화면 왼쪽에 표시<br><span style="color:#8b939c">답사 불만: 중앙 화면으로 시선 이동</span></div></div>
+        <div class="cluOv cluZk" id="cluZk"><div class="strip"><div><div class="sp" id="zkSp">0</div><small>km/h · <b style="color:#fff">P</b> R N D</small></div>
+          <div class="tp"><span>37.6 psi<br>19°C</span><svg viewBox="0 0 40 70" width="26" height="46"><rect x="8" y="4" width="24" height="62" rx="10" fill="none" stroke="#5f7a96"/><rect x="11" y="18" width="18" height="16" rx="4" fill="#1d2f45"/></svg><span>38.0 psi<br>21°C</span><span>37.9 psi</span><span></span><span>38.1 psi</span></div>
+          <div style="text-align:right"><div class="sp" style="font-size:clamp(18px,2.2vw,32px)">78<span style="font-size:.5em">%</span></div><small>412 km</small></div></div></div>
+        <div class="cluOv cluLi" id="cluLi"><div class="hud">HUD · 앞유리 투영 · 0 km/h</div><div class="wheel"><b>P</b><div>운전대 터치스크린<small>계기판 대신 HUD + 운전대 화면</small></div><svg viewBox="0 0 60 30" width="44"><rect x="6" y="6" width="48" height="18" rx="7" fill="#d7dbe0"/></svg></div></div>
+        <div class="cluOv cluMi" id="cluMi"><div class="band"><span><b id="miSp">0</b> km/h · P</span><span>→ 1.2 km 우회전</span><span>78% · <span class="miC">12:00</span></span></div><div class="cap">하이퍼비전 · 앞유리 아래 파노라마 띠 (계기판 없음)</div></div>
+      </section>
+      <section class="scr cid" id="cid" aria-live="polite">
+        <div class="sb"><span id="clock">12:00</span><span id="appName">홈</span><span class="sp"></span>
+          <svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="15" width="3" height="5" rx="1"/><rect x="8" y="12" width="3" height="8" rx="1"/><rect x="13" y="9" width="3" height="11" rx="1"/><rect x="18" y="6" width="3" height="14" rx="1" opacity=".35"/></svg><span>5G</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10-5 4V3l5 4L7 17"/></svg><span>21°C</span></div>
+        <div class="stage" id="stage"></div>
+        <div class="clim">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>
+          <span class="t"><b id="tL">22.0</b>°C</span>
+          <svg id="seatI" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7 3c0 3 2 3 2 6s-2 3-2 6M12 3c0 3 2 3 2 6s-2 3-2 6M17 3c0 3 2 3 2 6s-2 3-2 6"/><path d="M5 20h14"/></svg>
+          <span style="display:flex;align-items:center;gap:6px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 12c0-4 2-7 5-7 2 0 3 2 1 4-2 1.5-6 3-6 3zM12 12c4 0 7 2 7 5 0 2-2 3-4 1-1.5-2-3-6-3-6zM12 12c0 4-2 7-5 7-2 0-3-2-1-4 2-1.5 6-3 6-3zM12 12c-4 0-7-2-7-5 0-2 2-3 4-1 1.5 2 3 6 3 6z"/></svg><span id="fan">AUTO</span></span>
+          <span id="acI">A/C</span>
+          <span class="t" style="justify-self:end"><b id="tR">22.0</b>°C</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>
+        </div>
+        <div class="note" id="note"></div>
+        <div class="lock"><div><b>주행 중에는 사용할 수 없습니다</b><span>안전을 위해 정차(P) 상태에서 이어서 재생됩니다</span></div></div>
+      </section>
+    </div>
+    <div class="keys" aria-label="하드키"><button id="kHome">HOME</button><button id="kBack">BACK</button><button id="kGear">GEAR P · D</button></div>
+  </div>
+
+  <div class="dock" id="dock" role="toolbar" aria-label="모드"></div>
+  <div class="under">
+    <button class="auto" id="auto" aria-pressed="false"><span id="autoIc"></span><span id="autoTx">8개 사례 자동 재생</span></button><button class="ghostbtn" id="playOne"></button>
+    <div class="prog"><i id="prog"></i></div>
+    <p class="hint" id="hint"></p><p class="credit" id="credit"></p>
+  </div>
+
+  <div class="eng">
+    <section class="casefile" id="casefile" aria-live="polite"></section>
+    <aside class="ecn"><div class="hd"><span>ECN · 바뀌는 부품</span><span id="ecnNo">CP-01</span></div><ol id="ecn"></ol>
+      <div class="ft">CP-01: 설명용 가상 SUV · 치수는 참고값</div></aside>
+    <div class="bp"><svg id="bp" viewBox="0 0 1200 440" role="img" aria-label="엔지니어링 뷰: 차량 단면도와 평면도"></svg></div>
+  </div>
+</main>
+
+<section class="sect" id="compare"><div class="sh"><span class="n">02</span><h2>8개 사례 비교표</h2><span class="r">행을 누르면 01 시연으로 이동</span>
+  <p>화면 구성, 조작 방식, 정차 조건, 수익 구조를 같은 기준으로 비교했습니다. 정성 비교이며 각 칸의 근거는 사례 파일의 ‘근거’ 탭에 있습니다.</p></div>
+  <div class="tblw fade"><table id="bench"></table></div>
+  <p class="tnote">정차 조건: 해당 기능이 주차(P) 상태에서만 동작하도록 제조사가 제한한 경우. 리오토·NIO·샤오미는 주행 중에도 쓰는 기능이라 ‘없음’으로 표기.</p></section>
+
+<section class="sect" id="findings"><div class="sh"><span class="n">03</span><h2>시사점</h2><span class="r">사례 버튼을 누르면 해당 시연으로 이동</span>
+  <p>8개 사례에서 반복해서 나타난 흐름 네 가지와, 각각을 우리 서비스에 어떻게 반영했는지 정리했습니다.</p></div>
+  <div class="finds" id="finds"></div></section>
+
+<section class="sect" id="service"><div class="sh"><span class="n">04</span><h2>우리 서비스로 연결</h2></div>
+  <div class="svc fade"><div><h3>CAR:POTAINMENT 공간 모드</h3><p>위 사례에서 가져온 원칙으로 만든 우리 조의 시연입니다. 정차 상태에서만 열리는 공간 모드를 1탭으로 고르고, 실행 전에 바뀌는 항목을 확인 카드로 보여 줍니다.</p>
+    <ul><li>정차 조건(테슬라·화웨이)</li><li>1탭 모드(지커 답사 의견)</li><li>좌석 인식 확인 카드(NIO)</li><li>테마 팩(현대차)</li></ul></div>
+    <a href="https://claude.ai/artifact/L2i1TEEw8pYgL8tS5i8KRi">공간 모드 시연 열기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></div></section>
+
+<footer>
+  <h4 id="refs-h">출처</h4>
+  <ol class="refs" id="refs"></ol>
+  <p>근거 표기: 원문 확인 = 제조사 매뉴얼·보도자료에서 직접 확인 / 보도·2차 = 언론·정리 자료 / 우리 관찰 = 지커 매장 답사(2026.11.22)와 공개 시승 영상(테슬라 모델Y, 지커 7X, AITO M9, 리오토 L9, NIO ET5, 샤오미 YU7).</p>
+  <p>화면과 도면은 공개 자료를 참고해 다시 구성한 시연이며 각 사의 실제 UI가 아닙니다. CP-01은 설명용 가상 차량이고 가격·사양은 보도 기준입니다. 각 로고는 해당 회사의 상표로, 사례 식별 목적으로만 사용했습니다.</p>
+  <p>중국뉴미디어문화II 카포테인먼트 조 · 발표 자료와 별도로 만든 시연 사이트</p>
+  <!--__NOTICE__-->
+</footer>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const st = () => $('#stage .scene');
+const q = s => st() && st().querySelector(s);
+const NS = 'http://www.w3.org/2000/svg';
+const I = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>';
+const PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="3.6" height="14" rx="1.2" fill="currentColor"/><rect x="13.9" y="5" width="3.6" height="14" rx="1.2" fill="currentColor"/></svg>';
+/*__CHAR__*/
+/*__THEMES__*/
+const note = t => { const e = $('#note'); e.textContent = t; e.classList.add('on'); clearTimeout(note.t); note.t = setTimeout(() => e.classList.remove('on'), 2000); };
+const tg = (sel, v) => { const e = q(sel); if (e) e.classList.toggle('on', v); };
+const txt = (sel, v) => { const e = q(sel); if (e) e.textContent = v; };
+
+/* ═════════ 계기판 (실차 클러스터 구성: 속도계 · 파워 게이지 · 차선 · 기어) ═════════ */
+const pol = (cx, cy, r, a) => [cx + r * Math.cos(a * Math.PI / 180), cy + r * Math.sin(a * Math.PI / 180)];
+const arc = (cx, cy, r, a0, a1) => { const [x0, y0] = pol(cx, cy, r, a0), [x1, y1] = pol(cx, cy, r, a1); return `M${x0.toFixed(1)} ${y0.toFixed(1)} A${r} ${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`; };
+const GS = { cx: 150, cy: 190, r: 120 }, GP = { cx: 570, cy: 190, r: 120 };
+const A0 = 135, SW = 270;
+function buildCluster() {
+  let s = `<defs><filter id="cg" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <radialGradient id="dial"><stop offset=".55" stop-color="#0b0e12" stop-opacity="0"/><stop offset="1" stop-color="#0b0e12"/></radialGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".55"/></linearGradient></defs>`;
+  // 속도계
+  for (let v = 0; v <= 200; v += 5) { const a = A0 + SW * v / 200, M = v % 20 === 0, m = v % 10 === 0;
+    const [x0, y0] = pol(GS.cx, GS.cy, GS.r, a), [x1, y1] = pol(GS.cx, GS.cy, GS.r - (M ? 14 : m ? 8 : 5), a);
+    s += `<line x1="${x0.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}" stroke="${M ? '#c9d1da' : '#4a535d'}" stroke-width="${M ? 1.6 : 1}"/>`;
+    if (M) { const [tx, ty] = pol(GS.cx, GS.cy, GS.r - 28, a); s += `<text x="${tx.toFixed(1)}" y="${(ty + 4).toFixed(1)}" text-anchor="middle" fill="#8e98a3" font-size="11" font-family="Inter">${v}</text>`; } }
+  s += `<path d="${arc(GS.cx, GS.cy, GS.r + 6, A0, A0 + SW)}" stroke="#151a20" stroke-width="3" fill="none"/>
+    <path id="spA" d="${arc(GS.cx, GS.cy, GS.r + 6, A0, A0 + .1)}" stroke="var(--ac)" stroke-width="3" fill="none" filter="url(#cg)"/>
+    <g id="ndS" style="transform-origin:${GS.cx}px ${GS.cy}px;transition:transform .9s cubic-bezier(.4,0,.2,1);transform:rotate(${A0}deg)"><line x1="${GS.cx + 40}" y1="${GS.cy}" x2="${GS.cx + GS.r - 2}" y2="${GS.cy}" stroke="var(--ac)" stroke-width="2.4" stroke-linecap="round" filter="url(#cg)"/></g>
+    <circle cx="${GS.cx}" cy="${GS.cy}" r="52" fill="#06080b" stroke="#1b2129"/>
+    <text id="spT" x="${GS.cx}" y="${GS.cy + 10}" text-anchor="middle" fill="#fff" font-size="44" font-weight="200" font-family="Inter">0</text>
+    <text x="${GS.cx}" y="${GS.cy + 30}" text-anchor="middle" fill="#7b8590" font-size="11" font-family="Inter" letter-spacing="1">km/h</text>`;
+  // 파워 게이지 (CHARGE · ECO · POWER)
+  const pz = v => A0 + SW * (v + 30) / 130;
+  for (let v = -30; v <= 100; v += 5) { const a = pz(v), M = v % 50 === 0 || v === -30, m = v % 10 === 0;
+    const [x0, y0] = pol(GP.cx, GP.cy, GP.r, a), [x1, y1] = pol(GP.cx, GP.cy, GP.r - (M ? 14 : m ? 8 : 5), a);
+    s += `<line x1="${x0.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}" stroke="${M ? '#c9d1da' : '#4a535d'}" stroke-width="${M ? 1.6 : 1}"/>`; }
+  [['CHARGE', -18], ['ECO', 18], ['POWER', 75]].forEach(([t, v]) => { const [tx, ty] = pol(GP.cx, GP.cy, GP.r - 30, pz(v)); s += `<text x="${tx.toFixed(1)}" y="${(ty + 4).toFixed(1)}" text-anchor="middle" fill="#8e98a3" font-size="10" font-family="Inter" letter-spacing="1">${t}</text>`; });
+  s += `<path d="${arc(GP.cx, GP.cy, GP.r + 6, A0, A0 + SW)}" stroke="#151a20" stroke-width="3" fill="none"/>
+    <path id="pwA" d="${arc(GP.cx, GP.cy, GP.r + 6, pz(0), pz(0) + .1)}" stroke="var(--ac)" stroke-width="3" fill="none" filter="url(#cg)"/>
+    <g id="ndP" style="transform-origin:${GP.cx}px ${GP.cy}px;transition:transform .9s cubic-bezier(.4,0,.2,1);transform:rotate(${pz(0)}deg)"><line x1="${GP.cx + 40}" y1="${GP.cy}" x2="${GP.cx + GP.r - 2}" y2="${GP.cy}" stroke="var(--ac)" stroke-width="2.4" stroke-linecap="round" filter="url(#cg)"/></g>
+    <circle cx="${GP.cx}" cy="${GP.cy}" r="52" fill="#06080b" stroke="#1b2129"/>
+    <text id="pwT" x="${GP.cx}" y="${GP.cy + 8}" text-anchor="middle" fill="#fff" font-size="30" font-weight="200" font-family="Inter">0</text>
+    <text x="${GP.cx}" y="${GP.cy + 28}" text-anchor="middle" fill="#7b8590" font-size="11" font-family="Inter" letter-spacing="1">kW</text>`;
+  // 가운데: 경고등 · 길 안내 · 차선(ADAS) · 기어
+  s += `<text x="360" y="34" text-anchor="middle" fill="#40c057" font-size="12" font-weight="600" font-family="Inter" letter-spacing="2">READY</text>
+    <g stroke="#59616b" stroke-width="1.4" fill="none" stroke-linecap="round"><path d="M290 28h10l4 6h-14z"/><circle cx="430" cy="29" r="6"/><path d="M427 29h6"/></g>
+    <g id="turn"><path d="M342 62v-14a6 6 0 0 1 6-6h12" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M356 36l6 6-6 6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="372" y="56" fill="#fff" font-size="18" font-weight="300" font-family="Inter">1.2<tspan fill="#8e98a3" font-size="11"> km</tspan></text></g>
+    <g class="lane" id="lane"><path d="M300 300 L346 150" stroke="url(#road)" stroke-width="2"/><path d="M420 300 L374 150" stroke="url(#road)" stroke-width="2"/>
+      <path d="M360 300 L360 152" stroke="url(#road)" stroke-width="1.4" stroke-dasharray="10 12" id="dash"/>
+      <path id="accL" d="M318 296 L350 172" stroke="var(--ac)" stroke-width="3" opacity="0"/><path id="accR" d="M402 296 L370 172" stroke="var(--ac)" stroke-width="3" opacity="0"/>
+      <g transform="translate(360 178)" opacity=".75"><rect x="-11" y="-6" width="22" height="12" rx="3" fill="#1b2129" stroke="#59616b"/></g>
+      <g transform="translate(360 262)"><path id="egoB" d="M-30 18 Q-31 -6 -22 -14 L22 -14 Q31 -6 30 18 Z" fill="#10141a" stroke="#aeb7c1" stroke-width="1.2"/><path d="M-20 -10 L20 -10 L16 -2 L-16 -2 Z" fill="#1d2430" stroke="#59616b"/>
+        <rect x="-27" y="4" width="10" height="4" rx="1.5" fill="#e03131"/><rect x="17" y="4" width="10" height="4" rx="1.5" fill="#e03131"/></g></g>
+    <g font-family="Inter" font-size="16" font-weight="600" text-anchor="middle" id="gears">${['P', 'R', 'N', 'D'].map((g, i) => `<text x="${327 + i * 22}" y="352" fill="#4a535d" data-g="${g}">${g}</text>`).join('')}</g>
+    <text x="40" y="352" fill="#cfd6de" font-size="14" font-weight="300" font-family="Inter">412<tspan fill="#7b8590" font-size="10"> km</tspan></text>
+    <text x="680" y="352" text-anchor="end" fill="#7b8590" font-size="11" font-family="Inter">ODO 12,840 km</text>`;
+  $('#cluster').innerHTML = s;
+}
+function setSpeed(v) { const a = A0 + SW * Math.min(v, 200) / 200; $('#ndS').style.transform = `rotate(${a}deg)`; $('#spA').setAttribute('d', arc(GS.cx, GS.cy, GS.r + 6, A0, Math.max(A0 + .1, a)));
+  const t = $('#spT'); let c = +t.textContent; clearInterval(setSpeed.iv); setSpeed.iv = setInterval(() => { c += Math.sign(v - c); t.textContent = c; if (c === v) clearInterval(setSpeed.iv); }, 18);
+  const lanes = v > 0; ['#accL', '#accR'].forEach(s => $(s).setAttribute('opacity', lanes ? .55 : 0)); }
+function setPower(v) { const pz = x => A0 + SW * (x + 30) / 130, a = pz(v); $('#ndP').style.transform = `rotate(${a}deg)`;
+  $('#pwA').setAttribute('d', v >= 0 ? arc(GP.cx, GP.cy, GP.r + 6, pz(0), Math.max(pz(0) + .1, a)) : arc(GP.cx, GP.cy, GP.r + 6, a, pz(0))); $('#pwT').textContent = v; }
+function gearUI(g) { document.querySelectorAll('#gears text').forEach(t => t.setAttribute('fill', t.dataset.g === g ? '#fff' : '#4a535d')); }
+
+/* ═════════ 엔지니어링 도면 (CP-01 가상 콘셉트 SUV) ═════════ */
+const PARTS = { // id: [코드, 이름, 앵커 x,y, 라벨 x,y]
+  cl: ['A1', '클러스터 12.3″', 318, 214, 44, 46], cd: ['A2', '중앙 디스플레이', 330, 230, 164, 46], hv: ['A3', '앞유리 표시(HUD)', 365, 172, 284, 46],
+  cm: ['H1', '실내 카메라·마이크', 396, 136, 404, 46], pj: ['C2', '프로젝터', 468, 129, 524, 46], rf: ['C1', '천장 스크린 32″', 548, 132, 624, 46],
+  tc: ['T1', '통신 모듈(5G)', 640, 124, 724, 46], am: ['E2', '앰비언트 라이트', 600, 207, 44, 70], gl: ['D1', '매직글라스', 455, 160, 184, 70],
+  nm: ['N1', 'AI 디스플레이', 342, 204, 324, 70], mr: ['M1', '사이드미러', 318, 196, 464, 70], hl: ['L1', '헤드램프', 84, 238, 44, 424],
+  ac: ['V1', '공조 덕트', 318, 224, 144, 424], sp: ['S1', '스피커(존)', 348, 264, 244, 424], fs: ['B1', '1열 시트', 418, 246, 344, 424],
+  fr: ['G1', '냉장고', 476, 262, 444, 424], rs: ['B2', '2열 시트', 612, 246, 544, 424], bt: ['E1', '배터리 팩', 430, 309, 644, 424],
+};
+function buildBP() {
+  const d = [];
+  d.push(`<defs><pattern id="g1" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#0c1218" stroke-width=".6"/></pattern>
+    <pattern id="g2" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M100 0H0V100" fill="none" stroke="#101820" stroke-width=".9"/></pattern>
+    <pattern id="hat" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="var(--ac)" stroke-width="1"/></pattern>
+    <pattern id="hatb" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#3a4655" stroke-width=".8"/></pattern>
+    <filter id="gl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9" fill="none" stroke="#8796a6" stroke-width="1.2"/></marker></defs>
+    <rect width="1200" height="440" fill="url(#g1)"/><rect width="1200" height="440" fill="url(#g2)"/>
+    <rect x="8" y="8" width="1184" height="424" fill="none" stroke="#1d242c"/>
+    ${[[8, 8], [1192, 8], [8, 432], [1192, 432]].map(([x, y]) => `<path d="M${x - 6} ${y}h12M${x} ${y - 6}v12" stroke="#2a3440"/>`).join('')}`);
+  // 지면 · 중심선
+  d.push(`<line x1="30" y1="346" x2="790" y2="346" class="l2"/><line x1="190" y1="250" x2="190" y2="356" class="l3" stroke-dasharray="8 3 2 3"/><line x1="610" y1="250" x2="610" y2="356" class="l3" stroke-dasharray="8 3 2 3"/>`);
+  // 차체 외곽 · 유리
+  d.push(`<g class="pt" id="P-body"><path class="ln" d="M70 324 Q60 300 64 272 Q66 246 84 232 L150 214 Q230 204 300 200 L396 124 Q410 116 430 116 L650 114 Q676 116 690 132 L738 182 Q758 190 762 206 L766 300 Q766 320 748 324 L664 324 A56 56 0 0 0 556 324 L244 324 A56 56 0 0 0 136 324 Z" stroke="#7d8c9c"/>
+    <path class="ln" d="M84 232 Q120 228 150 214" stroke-dasharray="3 3"/><line x1="300" y1="200" x2="740" y2="200" class="l2"/><line x1="244" y1="324" x2="556" y2="324" class="l2"/></g>`);
+  d.push(`<g class="pt" id="P-gl"><path class="ln" d="M312 198 L402 130 Q408 126 416 126 L500 125 L500 198 Z"/><path class="ln" d="M514 198 L514 125 L642 123 Q656 124 664 134 L712 186 L712 198 Z"/>
+    <path class="fill" id="glH" d="M312 198 L402 130 Q408 126 416 126 L500 125 L500 198 Z M514 198 L514 125 L642 123 Q656 124 664 134 L712 186 L712 198 Z" style="fill:url(#hat);opacity:0"/></g>`);
+  d.push(`<line x1="500" y1="118" x2="500" y2="324" class="l2"/><line x1="514" y1="118" x2="514" y2="324" class="l2"/>`);
+  // 바퀴
+  [190, 610].forEach(x => d.push(`<circle cx="${x}" cy="300" r="46" class="ln" stroke="#7d8c9c"/><circle cx="${x}" cy="300" r="30" class="l2"/><circle cx="${x}" cy="300" r="7" class="l2"/>${[0, 72, 144, 216, 288].map(a => { const [x1, y1] = pol(x, 300, 9, a), [x2, y2] = pol(x, 300, 28, a); return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="l3" stroke="#2a3440"/>`; }).join('')}`));
+  // 실내 부품
+  d.push(`<g class="pt" id="P-bt"><rect class="ln" x="236" y="300" width="380" height="16" rx="3"/><rect x="236" y="300" width="380" height="16" fill="url(#hatb)"/></g>
+    <g class="pt" id="P-cl"><path class="ln" d="M306 212 L326 210 L328 222 L308 224 Z"/><path class="fill" d="M306 212 L326 210 L328 222 L308 224 Z"/></g>
+    <g class="pt" id="P-cd"><path class="ln" d="M322 226 L340 222 L344 240 L326 244 Z"/><path class="fill" d="M322 226 L340 222 L344 240 L326 244 Z"/></g>
+    <g class="pt" id="P-nm"><path class="ln" d="M334 206 a8 8 0 0 1 16 0 Z"/><path class="fill" d="M334 206 a8 8 0 0 1 16 0 Z"/></g>
+    <g class="pt" id="P-hv"><line class="ln" x1="346" y1="180" x2="384" y2="152" stroke-width="2"/></g>
+    <g class="pt" id="P-ac"><path class="ln" d="M300 220 Q312 226 318 224"/><path class="ln" d="M320 224 C350 220 360 236 392 230" stroke-dasharray="4 4" id="acFlow"/></g>
+    <path d="M300 204 Q326 206 336 240 L332 288 L300 292" class="ln"/>
+    <g class="pt" id="P-mr"><path class="ln" d="M318 196 L300 192 L298 204 L316 206 Z"/></g>
+    <g class="pt" id="P-cm"><rect class="ln" x="390" y="128" width="12" height="6" rx="2"/><circle cx="396" cy="131" r="1.6" fill="#7d8c9c"/></g>
+    <g class="pt" id="P-pj"><rect class="ln" x="460" y="124" width="16" height="7" rx="2"/></g>
+    <g class="pt" id="P-tc"><rect class="ln" x="630" y="118" width="20" height="5" rx="1.5"/></g>
+    <g class="pt" id="P-am"><line class="ln" x1="316" y1="206" x2="712" y2="206" stroke-dasharray="6 4" stroke-width="1.6"/></g>
+    <g class="pt" id="P-hl"><path class="ln" d="M70 238 Q76 230 96 228 L100 236 Q84 240 72 246 Z"/><path class="fill" d="M70 238 Q76 230 96 228 L100 236 Q84 240 72 246 Z"/>
+      <path id="beam" d="M70 238 L14 206 L14 276 Z" fill="var(--ac)" opacity="0"/></g>
+    <g class="pt" id="P-sp">${[[348, 264], [596, 264], [470, 122]].map(([x, y]) => `<circle class="ln" cx="${x}" cy="${y}" r="7"/><circle cx="${x}" cy="${y}" r="2" fill="#4f5e6e"/>`).join('')}
+      <g id="spW" opacity="0">${[[348, 264], [596, 264]].map(([x, y]) => `<path class="ln" d="M${x + 11} ${y - 7} a10 10 0 0 1 0 14 M${x + 15} ${y - 11} a15 15 0 0 1 0 22"/>`).join('')}</g></g>
+    <g class="pt" id="P-fr"><rect class="ln" x="462" y="252" width="28" height="24" rx="3"/><path class="fill" d="M462 252h28v24h-28z"/><line x1="466" y1="260" x2="486" y2="260" class="l2"/></g>`);
+  // 시트 (등받이 회전 · 앞뒤 이동)
+  const seat = (id, px) => `<g class="pt mvp" id="P-${id}"><g class="mvp" id="${id}Sl"><rect class="ln" x="${px - 62}" y="276" width="66" height="12" rx="5"/><path class="fill" d="M${px - 62} 276h66v12h-${66}z"/>
+      <g class="mvp" id="${id}Bk" style="transform-origin:${px}px 282px"><rect class="ln" x="${px - 4}" y="196" width="15" height="86" rx="6"/><rect class="ln" x="${px - 3}" y="180" width="13" height="14" rx="4"/></g>
+      <line x1="${px - 52}" y1="288" x2="${px - 52}" y2="300" class="l2"/><line x1="${px - 6}" y1="288" x2="${px - 6}" y2="300" class="l2"/></g></g>`;
+  d.push(seat('fs', 420) + seat('rs', 640));
+  // 천장 스크린 (힌지 회전)
+  d.push(`<g class="pt" id="P-rf"><g class="mvp" id="rfP" style="transform-origin:530px 128px"><rect class="ln" x="530" y="126" width="66" height="5" rx="1.5"/><path class="fill" d="M530 126h66v5h-66z"/></g><circle cx="530" cy="128" r="2.2" fill="#7d8c9c"/></g>`);
+  // 각도 표기
+  d.push(`<g id="angF" opacity="0"><path id="angFa" class="l2" d="" stroke="var(--ac)"/><text id="angFt" class="dim" x="0" y="0"></text></g>
+    <g id="angR" opacity="0"><path id="angRa" class="l2" d="" stroke="var(--ac)"/><text id="angRt" class="dim" x="0" y="0"></text></g>
+    <g id="angS" opacity="0"><path class="l2" d="M530 140 A12 12 0 0 1 524 150" stroke="var(--ac)"/><text class="dim" x="540" y="166">90° 전개</text></g>`);
+  // 치수선
+  d.push(`<g stroke="#8796a6" stroke-width=".8"><line x1="190" y1="366" x2="610" y2="366" marker-start="url(#ar)" marker-end="url(#ar)"/><line x1="64" y1="386" x2="766" y2="386" marker-start="url(#ar)" marker-end="url(#ar)"/>
+    <line x1="64" y1="330" x2="64" y2="392" stroke-width=".5"/><line x1="766" y1="330" x2="766" y2="392" stroke-width=".5"/><line x1="784" y1="114" x2="784" y2="346" marker-start="url(#ar)" marker-end="url(#ar)"/><line x1="660" y1="114" x2="792" y2="114" stroke-width=".5"/></g>
+    <rect x="370" y="359" width="60" height="13" fill="#05080b"/><text class="dim" x="400" y="369" text-anchor="middle">WB 2,970</text>
+    <rect x="384" y="379" width="52" height="13" fill="#05080b"/><text class="dim" x="410" y="389" text-anchor="middle">L 4,950</text>
+    <text class="dim" x="790" y="236" transform="rotate(-90 790 236)" text-anchor="middle">H 1,780</text>`);
+  // 평면도
+  d.push(`<g transform="translate(0 0)"><text class="lb" x="836" y="40">PLAN VIEW</text>
+    <path class="ln" d="M908 60 Q996 44 1084 60 Q1104 70 1106 110 L1108 340 Q1106 384 1080 392 Q996 404 912 392 Q886 384 884 340 L886 110 Q888 70 908 60 Z" stroke="#7d8c9c"/>
+    <path class="l2" d="M904 118 Q996 104 1088 118 M902 336 Q996 350 1090 336"/>
+    <rect id="zone" x="900" y="130" width="190" height="200" rx="16" fill="var(--ac)" opacity="0" style="transition:all .6s"/>
+    <g class="pt" id="Q-fs">${[[924, 160], [1012, 160]].map(([x, y]) => `<rect class="ln" x="${x}" y="${y}" width="56" height="58" rx="10"/><rect class="ln" x="${x + 4}" y="${y + 46}" width="48" height="10" rx="4"/>`).join('')}</g>
+    <g class="pt" id="Q-rs">${[[924, 262], [1012, 262]].map(([x, y]) => `<rect class="ln" x="${x}" y="${y}" width="56" height="58" rx="10"/><rect class="ln" x="${x + 4}" y="${y + 46}" width="48" height="10" rx="4"/>`).join('')}</g>
+    <g class="pt" id="Q-cd"><rect class="ln" x="972" y="128" width="46" height="8" rx="2"/></g>
+    <g class="pt" id="Q-rf"><rect class="ln" x="950" y="238" width="90" height="5" rx="1.5" stroke-dasharray="4 3"/></g>
+    <g class="pt" id="Q-fr"><rect class="ln" x="984" y="226" width="22" height="30" rx="3"/></g>
+    <g class="pt" id="Q-sp">${[[892, 190], [1100, 190], [892, 296], [1100, 296]].map(([x, y]) => `<circle class="ln" cx="${x}" cy="${y}" r="6"/>`).join('')}</g>
+    <text class="lb" x="996" y="420" text-anchor="middle">FRONT ↑</text></g>`);
+  // 지시선 · 라벨
+  for (const [id, [code, name, ax, ay, lx, ly]] of Object.entries(PARTS)) {
+    const up = ly < 200, ey = up ? ly + 6 : ly - 14;
+    d.push(`<g class="cal" id="C-${id}"><polyline points="${ax},${ay} ${ax},${ey} ${lx + 2},${ey}"/><circle cx="${ax}" cy="${ay}" r="2.2"/>
+      <text class="lb" x="${lx}" y="${ly}">${code}</text><text class="lbk" x="${lx + 22}" y="${ly}">${name}</text></g>`);
+  }
+  // 표제란
+  d.push(`<g transform="translate(836 352)"><rect width="348" height="72" fill="#05080b" stroke="#2a3440"/><line x1="0" y1="24" x2="348" y2="24" stroke="#2a3440"/><line x1="0" y1="48" x2="348" y2="48" stroke="#2a3440"/>
+    <line x1="116" y1="0" x2="116" y2="72" stroke="#2a3440"/><line x1="232" y1="0" x2="232" y2="72" stroke="#2a3440"/>
+    <text class="lb" x="8" y="16">DWG CP-01-INT</text><text class="lb" x="124" y="16">SCALE 1:25</text><text class="lb" x="240" y="16" id="tbSheet">SHEET 0/8</text>
+    <text class="lb" x="8" y="40">MODE</text><text class="lbk" x="124" y="40" id="tbMode" style="fill:#cfd6de">대기</text><text class="lb" x="240" y="40">REV D</text>
+    <text class="lb" x="8" y="64">CARPOTAINMENT</text><text class="lb" x="124" y="64">UNIT mm</text><text class="lb" x="240" y="64">NOT TO SPEC</text></g>`);
+  $('#bp').innerHTML = d.join('');
+}
+const BP0 = { parts: [], fRec: 14, fSl: 0, rRec: 14, rFold: false, roof: false, glass: 0, beam: false, zone: null };
+function setBP(c) {
+  c = { ...BP0, ...c };
+  document.querySelectorAll('#bp .pt').forEach(g => g.classList.remove('on'));
+  document.querySelectorAll('#bp .cal').forEach(g => g.classList.remove('on'));
+  c.parts.forEach(p => { ['P-', 'Q-', 'C-'].forEach(k => { const e = document.getElementById(k + p); if (e) e.classList.add('on'); }); });
+  document.getElementById('fsBk').style.transform = `rotate(${c.fRec - 14}deg)`;
+  document.getElementById('fsSl').style.transform = `translateX(${c.fSl}px)`;
+  document.getElementById('rsBk').style.transform = c.rFold ? 'rotate(-80deg) translate(-8px,6px)' : `rotate(${c.rRec - 14}deg)`;
+  document.getElementById('rfP').style.transform = c.roof ? 'rotate(90deg)' : 'none';
+  document.getElementById('glH').style.opacity = c.glass * .55;
+  document.getElementById('beam').setAttribute('opacity', c.beam ? .25 : 0);
+  document.getElementById('spW').setAttribute('opacity', c.parts.includes('sp') ? 1 : 0);
+  document.getElementById('angS').setAttribute('opacity', c.roof ? 1 : 0);
+  const ang = (pre, px, rec, show) => { const g = document.getElementById('ang' + pre); g.setAttribute('opacity', show ? 1 : 0); if (!show) return;
+    const a0 = -90, a1 = -90 + rec; const [x0, y0] = pol(px, 282, 54, a0), [x1, y1] = pol(px, 282, 54, a1);
+    document.getElementById(`ang${pre}a`).setAttribute('d', `M${x0} ${y0} A54 54 0 0 1 ${x1} ${y1}`); const t = document.getElementById(`ang${pre}t`); const [tx, ty] = pol(px, 282, 66, -90 + rec / 2); t.setAttribute('x', tx); t.setAttribute('y', ty); t.textContent = `${rec}°`; };
+  ang('F', 420 + c.fSl, c.fRec, c.fRec !== 14); ang('R', 640, c.rRec, c.rRec !== 14 && !c.rFold);
+  const z = document.getElementById('zone'); const Z = { all: [900, 130, 190, 200], front: [904, 140, 182, 96], rear: [904, 246, 182, 92], driver: [1000, 146, 82, 86] }[c.zone];
+  if (Z) { ['x', 'y', 'width', 'height'].forEach((k, i) => z.setAttribute(k, Z[i])); z.setAttribute('opacity', .1); } else z.setAttribute('opacity', 0);
+}
+
+/* ═════════ 모드: 각 사 실제 화면 구성(시승 영상·보도 사진 참고) — 이용자가 직접 누르고 조작 ═════════ */
+const H = html => { const sc = st(); if (sc) sc.innerHTML = html; };
+const clock = () => new Date().toTimeString().slice(0, 5);
+const dateK = () => { const d = new Date(); return `${d.getMonth() + 1}월 ${d.getDate()}일 (${'일월화수목금토'[d.getDay()]})`; };
+function cluMode(k) { ['cluOff', 'cluZk', 'cluLi', 'cluMi'].forEach(id => $('#' + id).classList.toggle('on', id === k)); }
+
+/* ── 현대 ccNC: 홈 카드 6종 · 설정 → 디스플레이 테마(구매·적용) ── */
+const HYC = [['폰 프로젝션', '<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>'], ['시네마', '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M8 6l2 4M14 6l2 4"/>'], ['엔터테인먼트', '<circle cx="8" cy="12" r="3"/><circle cx="16" cy="12" r="3"/><path d="M2 12h3M19 12h3"/>'], ['게임', '<rect x="3" y="8" width="18" height="10" rx="4"/><path d="M8 11v4M6 13h4M15 12h.01M17 14h.01"/>'], ['애플리케이션 센터', '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>'], ['설정', '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>']];
+const hy = { theme: null, owned: new Set(), page: 'home' };
+const art = (t, i) => t.art ? `<img src="${t.art[i]}" alt="">` : `<span class="sv">${CHAR[t.k]}</span>`;
+function hyRender() {
+  const t = hy.theme;
+  if (hy.page === 'set') {
+    const rows = [{ id: '', name: '기본', by: 'Standard', color: '#3b5bdb' }, ...THEMES].map(x => {
+      const on = (t ? t.id : '') === x.id, own = !x.id || hy.owned.has(x.id);
+      return `<div class="srow ${on ? 'sel' : ''}"><span class="th" style="background:${x.color}2a">${x.id ? art(x, 3) : ''}</span><span class="nm">${x.name}<small>${x.by}</small></span>
+        <span class="pr" id="pr-${x.id || 'std'}">${on ? '적용됨' : own ? '보유' : x.price}</span>${on ? '<span></span>' : own ? `<button class="btnp ac" data-a="apply" data-v="${x.id}">적용</button>` : `<button class="btnp" data-a="buy" data-v="${x.id}">구매</button>`}</div>`; }).join('');
+    return H(`<div class="hy"><div class="top"><button class="bk" data-a="home">‹ 홈</button><span>설정 · 디스플레이 테마</span><span class="tm">${clock()}</span></div><div class="set">${rows}</div></div>`);
+  }
+  H(`<div class="hy" style="${t ? `background:${t.bg}` : ''}"><div class="top"><span>☰ 프로필 1</span><span>${dateK()}</span><span class="tm">${clock()}</span></div>
+    <div class="cards">${HYC.map(([n, ic], i) => `<button class="c ${t ? 'th' : ''}" data-a="card" data-v="${i}" style="${t ? `--lb:${t.card}` : ''}">${t ? `<span class="ar">${art(t, i)}</span>` : I(ic).replace('<svg', '<svg class="i"')}<span class="lb">${n}${i === 5 ? '<small>디스플레이 테마</small>' : ''}</span></button>`).join('')}</div></div>`);
+}
+const actHY = {
+  card(v) { v = +v; if (v === 5) { hy.page = 'set'; hyRender(); return; } note(`${HYC[v][0]} · 시연에서는 메뉴 전환만 보여 줍니다`); },
+  home() { hy.page = 'home'; hyRender(); },
+  buy(id) { const t = THEMES.find(x => x.id === id), pr = q('#pr-' + id); let p = 0; q(`[data-a=buy][data-v="${id}"]`)?.setAttribute('disabled', '');
+    const iv = setInterval(() => { p = Math.min(100, p + 10); const e = q('#pr-' + id); if (e) e.textContent = `다운로드 ${p}%`; if (p >= 100) { clearInterval(iv); hy.owned.add(id); if (hy.page === 'set') hyRender(); note(`${t.name} 구매 완료 · 블루링크 스토어 → OTA 설치`); } }, 70); },
+  apply(id) { const t = THEMES.find(x => x.id === id) || null;
+    if (!t) { hy.theme = null; applyTheme(null); hyRender(); note('기본 테마로 돌아왔습니다'); return; }
+    bootAll(t, () => { hy.theme = t; hy.page = 'home'; hyRender(); note('시동 애니메이션 → 계기판·홈 카드에 캐릭터 적용'); }); },
+};
+
+/* ── 테슬라: 왼쪽 차량 패널 · 오른쪽 앱 · 하단 독 (모델Y 시승 영상 구성) ── */
+/* ── 차량 렌더: 측면(크로스오버)·평면. 차체 음영, 유리 반사, 스포크 휠, LED 라이트 바 ── */
+let carSeq = 0;
+function WHEEL(cx, cy, k) {
+  const sp = [0, 72, 144, 216, 288].map(a => `<g transform="rotate(${a} ${cx} ${cy})"><path d="M${cx - 2.6} ${cy - 5} L${cx - 4.2} ${cy - 18.5} L${cx - .6} ${cy - 19} L${cx - .4} ${cy - 5}Z M${cx + 2.6} ${cy - 5} L${cx + 4.2} ${cy - 18.5} L${cx + .6} ${cy - 19} L${cx + .4} ${cy - 5}Z" fill="url(#rm${k})"/></g>`).join('');
+  return `<circle cx="${cx}" cy="${cy}" r="30" fill="#0b0c0e"/><circle cx="${cx}" cy="${cy}" r="29" fill="none" stroke="#24272b" stroke-width="1.2"/>
+    <circle cx="${cx}" cy="${cy}" r="21" fill="#15171a"/><path d="M${cx + 8} ${cy - 15} a17 17 0 0 1 9 9" stroke="#b33a2e" stroke-width="5" fill="none" opacity=".85"/>
+    ${sp}<circle cx="${cx}" cy="${cy}" r="21" fill="none" stroke="url(#rm${k})" stroke-width="2.2"/><circle cx="${cx}" cy="${cy}" r="5.5" fill="url(#rm${k})"/><circle cx="${cx}" cy="${cy}" r="2" fill="#2a2d31"/>`;
+}
+/* o: { color, ground:'dark'|'light', id(헤드램프 id), cls, style, vb } */
+function CAR_SIDE(o = {}) {
+  const k = ++carSeq, c = o.color || 'currentColor', lt = o.ground === 'light';
+  return `<svg viewBox="${o.vb || '0 0 400 170'}" ${o.cls ? `class="${o.cls}"` : ''} style="${o.style || 'width:100%;height:100%'}" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  <defs>
+    <linearGradient id="sh${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".18" stop-color="#fff" stop-opacity=".08"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset=".78" stop-color="#000" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient>
+    <linearGradient id="gl${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c3540"/><stop offset="1" stop-color="#07090c"/></linearGradient>
+    <linearGradient id="rm${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9edf1"/><stop offset=".5" stop-color="#8c939b"/><stop offset="1" stop-color="#d0d5da"/></linearGradient>
+    <radialGradient id="gd${k}" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="${lt ? '#3b4654' : '#000'}" stop-opacity="${lt ? '.32' : '.75'}"/><stop offset="1" stop-color="${lt ? '#3b4654' : '#000'}" stop-opacity="0"/></radialGradient>
+    <clipPath id="cp${k}"><path d="M124 86 C150 66 182 55 222 53 L286 55 C314 58 334 71 349 88 L128 91Z"/></clipPath>
+  </defs>
+  <ellipse cx="206" cy="152" rx="190" ry="13" fill="url(#gd${k})"/>
+  <path d="M24 120 C22 106 30 97 46 94 L112 83 C142 61 178 47 222 45 L292 47 C330 51 353 69 369 88 L379 96 C387 102 389 112 387 124 L385 132 C384 138 379 141 373 141 L345 141 A34 34 0 0 0 277 141 L137 141 A34 34 0 0 0 69 141 L36 141 C28 141 24 134 24 120Z" fill="${c}"/>
+  <path d="M24 120 C22 106 30 97 46 94 L112 83 C142 61 178 47 222 45 L292 47 C330 51 353 69 369 88 L379 96 C387 102 389 112 387 124 L385 132 C384 138 379 141 373 141 L345 141 A34 34 0 0 0 277 141 L137 141 A34 34 0 0 0 69 141 L36 141 C28 141 24 134 24 120Z" fill="url(#sh${k})"/>
+  <path d="M137 141 L277 141 L275 131 L139 131Z" fill="#000" opacity=".35"/>
+  <path d="M36 141 C30 141 26 136 25 128 L66 128 A36 36 0 0 0 69 141Z M345 141 A36 36 0 0 0 347 128 L386 128 L385 132 C384 138 379 141 373 141Z" fill="#000" opacity=".4"/>
+  <path d="M124 86 C150 66 182 55 222 53 L286 55 C314 58 334 71 349 88 L128 91Z" fill="url(#gl${k})"/>
+  <g clip-path="url(#cp${k})"><path d="M170 40 L196 40 L150 100 L124 100Z" fill="#fff" opacity=".13"/><path d="M206 40 L216 40 L170 100 L160 100Z" fill="#fff" opacity=".08"/><path d="M300 40 L330 40 L300 100 L270 100Z" fill="#fff" opacity=".06"/></g>
+  <path d="M229 53 L235 53 L236 90 L229 90Z" fill="#07090c"/><path d="M318 59 L326 63 L334 89 L326 89Z" fill="#07090c"/>
+  <path d="M116 84 C146 63 180 50 222 48 L290 50 C326 54 348 70 362 87" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1"/>
+  <path d="M48 106 C150 99 270 98 380 105" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.2"/><path d="M48 107.5 C150 100.5 270 99.5 380 106.5" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="1"/>
+  <path d="M150 92 C148 110 148 124 150 131 M236 91 C238 108 238 122 237 131 M320 91 C326 104 332 114 340 122" fill="none" stroke="#000" stroke-opacity=".38" stroke-width="1"/>
+  <rect x="190" y="100" width="20" height="3.2" rx="1.6" fill="#000" opacity=".35"/><rect x="278" y="100" width="20" height="3.2" rx="1.6" fill="#000" opacity=".35"/>
+  <path d="M118 84 L132 80 C136 80 138 84 136 88 L122 90 C118 90 116 87 118 84Z" fill="${c}"/><path d="M118 84 L132 80 C136 80 138 84 136 88 L122 90 C118 90 116 87 118 84Z" fill="#000" opacity=".3"/>
+  <path ${o.id ? `id="${o.id}"` : ''} d="M28 103 C40 99 58 96 78 93" stroke="#f4f8ff" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M30 106 C42 103 56 101 70 99" stroke="#9fc6ff" stroke-opacity=".5" stroke-width="1" fill="none"/>
+  <path d="M362 90 C372 94 380 98 386 104" stroke="#ff3b3b" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M364 90 C372 94 380 98 386 104" stroke="#ff8a8a" stroke-width="6" stroke-opacity=".18" stroke-linecap="round" fill="none"/>
+  <path d="M26 124 L54 122" stroke="#000" stroke-opacity=".5" stroke-width="2.4" stroke-linecap="round"/>
+  ${WHEEL(103, 141, k)}${WHEEL(311, 141, k)}
+</svg>`;
+}
+function CAR_TOP(o = {}) {
+  const k = ++carSeq, c = o.color || 'currentColor';
+  return `<svg viewBox="0 0 120 200" ${o.cls ? `class="${o.cls}"` : ''} aria-hidden="true">
+  <defs><linearGradient id="ts${k}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset=".22" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity=".05"/><stop offset=".78" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>
+    <linearGradient id="tg${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4654"/><stop offset="1" stop-color="#0a0d11"/></linearGradient></defs>
+  <rect x="22" y="34" width="10" height="26" rx="4" fill="#0b0c0e"/><rect x="88" y="34" width="10" height="26" rx="4" fill="#0b0c0e"/><rect x="22" y="140" width="10" height="26" rx="4" fill="#0b0c0e"/><rect x="88" y="140" width="10" height="26" rx="4" fill="#0b0c0e"/>
+  <path d="M60 10 C80 10 92 16 94 30 L96 70 L96 150 C96 176 88 190 60 190 C32 190 24 176 24 150 L24 70 L26 30 C28 16 40 10 60 10Z" fill="${c}"/>
+  <path d="M60 10 C80 10 92 16 94 30 L96 70 L96 150 C96 176 88 190 60 190 C32 190 24 176 24 150 L24 70 L26 30 C28 16 40 10 60 10Z" fill="url(#ts${k})"/>
+  <path d="M34 56 C44 50 76 50 86 56 L84 74 C74 71 46 71 36 74Z" fill="url(#tg${k})"/><path d="M40 56 L52 53 L44 72 L37 73Z" fill="#fff" opacity=".12"/>
+  <path d="M36 78 C46 75 74 75 84 78 L84 138 C74 141 46 141 36 138Z" fill="url(#tg${k})" opacity=".92"/><path d="M38 82 L48 80 L48 136 L38 134Z" fill="#fff" opacity=".07"/>
+  <path d="M36 142 C46 145 74 145 84 142 L82 158 C72 161 48 161 38 158Z" fill="url(#tg${k})"/>
+  <path d="M22 62 L14 60 C12 64 13 67 16 68 L24 68Z M98 62 L106 60 C108 64 107 67 104 68 L96 68Z" fill="${c}"/>
+  <path d="M34 16 C46 13 74 13 86 16" stroke="#f4f8ff" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+  <path d="M30 184 C44 188 76 188 90 184" stroke="#ff3b3b" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+  <path d="M28 34 L28 166 M92 34 L92 166" stroke="#fff" stroke-opacity=".18" stroke-width=".8"/>
+</svg>`;
+}
+const TCAR = CAR_SIDE({ id: 'tsHL' });
+const ts = { set: 22, seg: 'off', color: '#d63031', ci: 0, chip: 0 };
+function tsUI(app) {
+  return `<div class="ts"><div class="veh"><div class="hd"><span><b>P</b> R N D</span><span>364 km</span></div>
+      <button class="lab" style="left:6%;top:15%" data-a="frunk">열기<br>프렁크</button><button class="lab" style="right:6%;top:15%" data-a="trunk">열기<br>트렁크</button>
+      <div class="car" id="tsCar" style="color:${ts.color}">${TCAR}</div>
+      <div class="belt"><span style="width:8px;height:8px;border-radius:50%;background:#e03131"></span>안전벨트를 매세요</div></div>
+    <div class="app">${app}</div>
+    <div class="dock">${I('<rect x="3" y="9" width="18" height="8" rx="3"/><path d="M6 9l2-4h8l2 4"/>')}<span style="flex:.4"></span><button data-a="tmp" data-v="-0.5" aria-label="온도 낮추기">‹</button><span class="t" id="tsT">${ts.set.toFixed(1)}</span><button data-a="tmp" data-v="0.5" aria-label="온도 높이기">›</button>
+      ${I('<path d="M7 3c0 3 2 3 2 6s-2 3-2 6M12 3c0 3 2 3 2 6s-2 3-2 6M17 3c0 3 2 3 2 6s-2 3-2 6"/>')}<span style="flex:1"></span>
+      ${['#2f9e44', '#e8590c', '#7048e8', '#1c7ed6', '#495057'].map(c => `<span class="ap" style="background:${c}"></span>`).join('')}<span style="flex:1"></span>${I('<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/>')}</div></div>`;
+}
+const actTS = {
+  tmp(v) { ts.set = Math.max(16, Math.min(28, ts.set + +v)); txt('#tsT', ts.set.toFixed(1)); },
+  frunk() { note('프렁크 열림 (시연)'); }, trunk() { note('트렁크 열림 (시연)'); },
+};
+function petRender() {
+  H(tsUI(`<div class="panel"><div class="h6" style="color:#9a9ca1">공조</div>
+      <div style="display:grid;grid-template-columns:1fr auto;align-items:center;margin-top:3%"><div class="num" style="font-size:clamp(34px,5vw,72px)" id="tIn">27°</div><div style="text-align:right;color:#9a9ca1;font-size:.85em">실내 온도<br>외부 31°C</div></div>
+      <div class="seg" style="margin-top:6%;background:#1b1c1e">${[['off', '유지 끔'], ['keep', '유지'], ['pet', '펫'], ['camp', '캠프']].map(([v, l]) => `<button data-a="seg" data-v="${v}" class="${ts.seg === v ? 'on' : ''}">${l}</button>`).join('')}</div>
+      <div class="rows" style="margin-top:4%" id="campR"></div></div>
+    <div class="tiles" style="grid-template-columns:repeat(4,1fr)">${['선루프', '시트 열선', '성에 제거', '통풍'].map(t => `<button class="tile" data-a="quick" data-v="${t}" style="background:#2a2b2e;aspect-ratio:2.2">${t}</button>`).join('')}</div>`));
+}
+const actPET = { ...actTS,
+  seg(v) { ts.seg = v; st().querySelectorAll('[data-a=seg]').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+    const cr = q('#campR'); cr.innerHTML = '';
+    if (v === 'pet') { q('.ts').insertAdjacentHTML('beforeend', `<button class="full" data-a="closeFull"><div><div class="h6" style="color:#8ce9f5">PET MODE</div><div class="num" id="tmp" style="margin:6px 0">27°</div><div style="font-size:clamp(12px,1.5vw,19px)">주인이 곧 돌아옵니다. 에어컨이 켜져 있어요.</div><div style="margin-top:8px;color:#7b8590;font-size:.8em">화면을 누르면 닫힘 · 배터리 78%</div></div></button>`);
+      let t = 27; const iv = setInterval(() => { const e = q('#tmp'); if (!e) { clearInterval(iv); return; } e.textContent = --t + '°'; txt('#tIn', t + '°'); if (t <= 20) clearInterval(iv); }, 170); setBP({ parts: ['ac', 'cd', 'bt'] }); note('펫 모드 · 실내 온도 유지'); }
+    else if (v === 'camp') { cr.innerHTML = [['USB · 12V 전원', '유지'], ['실내 조명', '무드'], ['감시 모드 · 경보', '캠프 모드 중 꺼짐']].map(([a, b]) => `<div class="row" style="border-color:#ffffff10"><span>${a}</span><span class="v">${b}</span></div>`).join(''); txt('#tIn', '21°'); setBP({ parts: ['ac', 'bt', 'am', 'sp'] }); note('캠프 모드 · 전원·온도 유지'); }
+    else if (v === 'keep') { note('공조 유지 · 차에서 내려도 온도 유지'); setBP({ parts: ['ac', 'bt'] }); } else setBP({ parts: ['ac'] }); },
+  closeFull() { q('.ts .full')?.remove(); },
+  quick(v) { note(`${v} · 시연`); },
+};
+const TILES = [['레인보우 로드', '#7048e8,#e64980'], ['배기가스 테스트', '#f783ac,#ffd8a8'], ['컬러라이저', '#0ca678,#3bc9db'], ['붐박스', '#495057,#adb5bd'], ['라이트 쇼', '#1c7ed6,#e03131'], ['스케치패드', '#f59f00,#ffe066']];
+function showRender() {
+  H(tsUI(`<div class="panel"><div class="h6" style="color:#9a9ca1">토이박스</div><div class="ttl" style="margin-top:3%" id="tbT">정차 중에 즐기는 기능</div>
+      <div style="color:#9a9ca1;font-size:.82em;margin-top:2%;max-width:80%" id="tbD">타일을 눌러 실행합니다. 주행 중에는 일부 기능이 잠깁니다.</div></div>
+    <div class="tiles">${TILES.map(([t, g], i) => `<button class="tile" data-a="tile" data-v="${i}" style="background:linear-gradient(140deg,${g})">${t}</button>`).join('')}</div>`));
+}
+const COLORS = ['#d63031', '#3bc9db', '#f8f9fa', '#212529', '#5f3dc4'];
+const actSHOW = { ...actTS,
+  tile(v) { v = +v; st().querySelectorAll('[data-a=tile]').forEach(b => b.classList.toggle('sel', +b.dataset.v === v)); txt('#tbT', TILES[v][0]);
+    if (v === 2) { ts.ci = (ts.ci + 1) % COLORS.length; ts.color = COLORS[ts.ci]; q('#tsCar').style.color = ts.color; txt('#tbD', '누를 때마다 화면 속 차량 색이 바뀝니다.'); }
+    else if (v === 4) { txt('#tbD', '쇼·예약 시간·볼륨을 고른 뒤 확인을 누르세요.'); this.modal(); }
+    else txt('#tbD', ['무지개 도로 위를 달리는 화면', '시트를 고르면 방귀 소리가 납니다', '', '차 밖 스피커로 소리를 냅니다', '', '화면에 그림 그리기'][v] + ' (시연)'); },
+  modal() { q('#lsM')?.remove(); q('.ts').insertAdjacentHTML('beforeend', `<div class="modal" id="lsM"><div style="text-align:center;font-weight:600">라이트 쇼</div>
+      <div style="color:#b5b7bb">쇼를 시작하려면 확인을 누른 뒤 차에서 내려 문을 닫아 주세요. 공공도로 근처에서는 사용하지 마세요.</div>
+      <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:5%;align-content:start"><div><div class="h6" style="margin-bottom:4px">라이트 쇼</div><div class="sel2"><span>Holiday Show</span><span>⌄</span></div>
+        <div class="h6" style="margin:10px 0 4px">예약 시간</div><div class="chips">${['지금', '+1분', '+2분', '+3분'].map((t, i) => `<button data-a="chip" data-v="${i}" class="${i === ts.chip ? 'on' : ''}">${t}</button>`).join('')}</div></div>
+        <div><div class="h6" style="margin-bottom:6px">볼륨</div><input type="range" min="0" max="10" value="7" aria-label="볼륨" style="width:100%"></div></div>
+      <div class="btns"><button data-a="lsNo">취소</button><button class="p" data-a="lsOk">확인</button></div></div>`); },
+  chip(v) { ts.chip = +v; st().querySelectorAll('[data-a=chip]').forEach(b => b.classList.toggle('on', +b.dataset.v === ts.chip)); },
+  lsNo() { q('#lsM')?.remove(); },
+  lsOk() { q('#lsM')?.remove(); q('.ts').insertAdjacentHTML('beforeend', `<button class="full" data-a="lsStop" style="background:#050506"><div><div class="h6">LIGHT SHOW</div><div style="font:200 clamp(24px,3.4vw,46px) Inter;margin-top:6px" id="lsT">0:00</div><div style="color:#7b8590;font-size:.8em">Holiday Show · 차량 외부 재생 중 · 누르면 정지</div></div></button>`);
+    setBP({ parts: ['hl', 'mr', 'sp', 'gl'], beam: true }); const t0 = performance.now();
+    const iv = setInterval(() => { const e = q('#lsT'); const b = document.getElementById('beam'); if (!e) { clearInterval(iv); if (b) b.setAttribute('opacity', 0); return; } const k = Math.floor((performance.now() - t0) / 230) % 4; if (b) b.setAttribute('opacity', k % 2 ? .32 : .04); e.textContent = '0:' + String(Math.floor((performance.now() - t0) / 1000) % 60).padStart(2, '0'); }, 115);
+    note('라이트 쇼 · 헤드램프·미러·스피커 연동'); },
+  lsStop() { q('.ts .full')?.remove(); setBP(MODES[cur].bp); note('라이트 쇼 정지'); },
+};
+
+/* ── 화웨이 · AITO M9 (하모니OS): 바다 배경 런처 · 위젯 · 앱 독 · 천장 스크린 · 화면 이어보기 ── */
+const hw = { roof: false, at: 'center', dark: false };
+const HWS = [['center', '중앙 화면'], ['pass', '조수석 화면'], ['roof', '천장 스크린 32″'], ['rl', '2열 좌'], ['rr', '2열 우']];
+function cinemaRender() {
+  H(`<div class="hw"><div class="st"><span>${clock()}</span><span style="flex:1"></span><span>5G</span><span>HarmonySpace</span></div>
+    <div class="body"><div class="col"><div class="wg"><div class="big">${clock()}</div><div>${dateK()} · 맑음 24°</div></div>
+        <div class="wg"><div class="h6" style="color:#ffffffb0">영화관</div><div class="row2"><button class="btnp" data-a="roof" id="hwRoof">천장 스크린 내리기</button><button class="btnp ghost" data-a="glass" id="hwGlass">유리 어둡게</button></div></div></div>
+      <div class="col"><div class="vid" data-drag="vid" id="hwVid"><span class="pl">${PLAY}</span><div><b>지금 재생 중</b><small id="hwAt">중앙 화면 · 01:12:40</small></div></div>
+        <div class="h6" style="color:#ffffffb0;margin-top:3%">세 손가락으로 밀기 → 이어볼 화면</div>
+        <div class="tgt">${HWS.map(([v, n]) => `<button data-a="send" data-v="${v}" data-drop="${v}" class="${hw.at === v ? 'on' : ''}">${n}</button>`).join('')}</div></div></div>
+    <div class="dock">${['#ff6b6b', '#4dabf7', '#51cf66', '#ffd43b', '#845ef7', '#ff922b', '#20c997'].map(c => `<span style="background:${c}"></span>`).join('')}</div></div>`);
+}
+const actCIN = {
+  roof() { if (gear !== 'P') return note('정차(P) 상태에서만'); hw.roof = !hw.roof; txt('#hwRoof', hw.roof ? '천장 스크린 올리기' : '천장 스크린 내리기');
+    setBP({ ...MODES[cur].bp, roof: hw.roof, glass: hw.dark ? 1 : 0 }); note(hw.roof ? '천장 32″ 스크린 전개 · 90°' : '천장 스크린 수납'); },
+  glass() { hw.dark = !hw.dark; txt('#hwGlass', hw.dark ? '유리 밝게' : '유리 어둡게'); setBP({ ...MODES[cur].bp, roof: hw.roof, glass: hw.dark ? 1 : 0 }); note(hw.dark ? '매직글라스 암전' : '매직글라스 투명'); },
+  send(v) { if (v === 'roof' && !hw.roof) return note('천장 스크린을 먼저 내리세요');
+    hw.at = v; st().querySelectorAll('[data-a=send]').forEach(b => b.classList.toggle('on', b.dataset.v === v)); txt('#hwAt', `${HWS.find(x => x[0] === v)[1]} · 01:12:40`);
+    setBP({ ...MODES[cur].bp, roof: hw.roof, glass: hw.dark ? 1 : 0, zone: v === 'rl' || v === 'rr' || v === 'roof' ? 'rear' : 'front' }); note(`${HWS.find(x => x[0] === v)[1]}에서 이어서 재생`); },
+};
+
+/* ── 리오토 L9 (Li OS): 듀얼 와이드 화면 · 영상 포스터 · 2열 냉장고·스크린·시트 ── */
+const li = { fr: 4, mode: 'cold', rs: false, ms: false, vt: false };
+function familyRender() {
+  H(`<div class="li"><div class="lp"><div class="h6" style="color:#8a8f98">차량</div><div class="pk">P</div>${CAR_SIDE({ color: '#d7dbe0', cls: 'lcar', style: 'width:100%;height:auto' })}
+      <div class="qr">${[['rs', '후석 스크린'], ['ms', '2열 마사지'], ['vt', '2열 통풍']].map(([k, n]) => `<button data-a="tog" data-v="${k}" class="${li[k] ? 'on' : ''}">${n}</button>`).join('')}</div></div>
+    <div class="rp"><div class="h6" style="color:#8a8f98">후석 엔터테인먼트 · 21.4″ 3K</div><div class="pg">${LIPO.map(([t, g, c], i) => `<button class="po" data-a="poster" data-v="${i}" style="background:radial-gradient(120% 80% at 70% 15%,${c}55,transparent 60%),linear-gradient(180deg,${c}22,#0b0c0e 85%)"><span><b>${t}</b><small>${g}</small></span></button>`).join('')}</div>
+      <div class="frc"><div><div class="h6" style="color:#8a8f98">냉장고 · 2열 콘솔</div><div class="num" style="font-size:clamp(30px,4.4vw,62px)" id="liT">${li.fr}°</div></div>
+        <div class="seg" style="background:#1b1c1f"><button data-a="frm" data-v="cold" class="${li.mode === 'cold' ? 'on' : ''}">냉장 0~7°</button><button data-a="frm" data-v="warm" class="${li.mode === 'warm' ? 'on' : ''}">보온 35~50°</button></div>
+        <div class="pm"><button data-a="fr" data-v="-1" aria-label="온도 내리기">−</button><button data-a="fr" data-v="1" aria-label="온도 올리기">+</button></div></div></div></div>`);
+}
+const LIPO = [['가족 영화', '영화 · 1시간 52분', '#c9824a'], ['애니메이션', '키즈 · 24분', '#4f9fd1'], ['자연 다큐', '다큐 · 48분', '#6f9d5a'], ['예능', '예능 · 1시간 10분', '#c9a43c'], ['라이브 공연', '음악 · 1시간 30분', '#a65fa0'], ['학습', '키즈 · 15분', '#5d74c9']];
+const actFAM = {
+  tog(k) { li[k] = !li[k]; st().querySelector(`[data-a=tog][data-v=${k}]`).classList.toggle('on', li[k]);
+    setBP({ ...MODES[cur].bp, roof: li.rs, rRec: li.ms ? 24 : 14 }); note({ rs: li.rs ? '천장에서 후석 스크린이 내려옴' : '후석 스크린 수납', ms: li.ms ? '2열 마사지 켜짐' : '2열 마사지 꺼짐', vt: li.vt ? '2열 통풍 켜짐' : '2열 통풍 꺼짐' }[k]); },
+  frm(v) { li.mode = v; li.fr = v === 'cold' ? 4 : 45; st().querySelectorAll('[data-a=frm]').forEach(b => b.classList.toggle('on', b.dataset.v === v)); txt('#liT', li.fr + '°'); note(v === 'cold' ? '냉장 4°' : '같은 냉장고가 보온 45°로'); },
+  fr(d) { const [lo, hi] = li.mode === 'cold' ? [0, 7] : [35, 50]; li.fr = Math.max(lo, Math.min(hi, li.fr + +d)); txt('#liT', li.fr + '°'); },
+  poster(v) { if (!li.rs) actFAM.tog('rs'); note(`${LIPO[+v][0]} · 후석 스크린에서 재생`); },
+};
+
+/* ── NIO (NOMI): 세로형 밝은 화면 · 왼쪽 메뉴 · 대시보드 위 NOMI ── */
+const ni = { from: 'L', amb: 0 };
+const AMB = ['#69DB7C', '#F783AC', '#4DABF7', '#FFD43B'];
+const SAY = [['분위기 좀 바꿔 줘', '앰비언트 조명을 바꿨어요.'], ['창문 조금 열어 줘', '창문을 10% 열었어요.'], ['신나는 노래 틀어 줘', '플레이리스트를 재생할게요.'], ['크루즈 컨트롤은 어떻게 켜?', '핸들 왼쪽 버튼을 누르면 됩니다.']];
+function aiRender() {
+  H(`<div class="nio"><div class="nav">${['차량', '편의', '조명', '주행', 'NOMI'].map((n, i) => `<span class="${i === 4 ? 'on' : ''}">${n}</span>`).join('')}</div>
+    <div class="mn"><div class="h6">NOMI · 말하는 좌석</div><div class="seg" style="margin-top:4px"><button data-a="from" data-v="L" class="on">운전석</button><button data-a="from" data-v="R">조수석</button></div>
+      <div class="h6" style="margin-top:5%">말해 보기</div><div class="cmds">${SAY.map(([s], i) => `<button data-a="say" data-v="${i}">“${s}”</button>`).join('')}</div>
+      <div class="ans" id="niA">NOMI가 듣고 있어요</div>
+      <div class="h6" style="margin-top:4%">앰비언트</div><div class="sw">${AMB.map((c, i) => `<button data-a="amb" data-v="${i}" style="background:${c}" aria-label="조명 색 ${i + 1}"></button>`).join('')}</div></div></div>`);
+  nomi('L', 0);
+}
+function nomi(from, mood) { const n = $('#nomi'); n.style.setProperty('--rot', from === 'R' ? '22deg' : '-22deg'); n.dataset.mood = mood; }
+const actAI = {
+  from(v) { ni.from = v; st().querySelectorAll('[data-a=from]').forEach(b => b.classList.toggle('on', b.dataset.v === v)); nomi(v, 0); setBP({ ...MODES[cur].bp, zone: v === 'R' ? 'front' : 'driver' }); note(v === 'R' ? 'NOMI가 조수석 쪽으로 회전' : 'NOMI가 운전석 쪽으로 회전'); },
+  say(v) { v = +v; nomi(ni.from, v === 3 ? 0 : 1); txt('#niA', `NOMI: ${SAY[v][1]}`);
+    if (v === 0) this.amb((ni.amb + 1) % AMB.length); if (v === 1) setBP({ ...MODES[cur].bp, parts: ['nm', 'cm', 'gl'] }); setTimeout(() => nomi(ni.from, 0), 1800); },
+  amb(v) { ni.amb = +v; document.documentElement.style.setProperty('--ac', AMB[ni.amb]); setBP({ ...MODES[cur].bp, parts: ['nm', 'cm', 'am'] }); },
+};
+
+/* ── 샤오미 YU7 (HyperOS): 카드 3장(차량 · 내비 · 미홈) · 하이퍼비전 띠 ── */
+const DEV = [['거실 조명', '밝기 70%'], ['에어컨', '24°C'], ['공기청정기', '자동'], ['커튼', '닫힘'], ['현관 조명', '켜짐']];
+const mi = { on: new Set() };
+function homeRender() {
+  H(`<div class="mi"><div class="st"><span>${clock()}</span><span style="flex:1"></span><span>33°</span><span>5G</span></div>
+    <div class="cds"><div class="cd"><div class="h6">YU7</div>${CAR_TOP({ color: '#2f9e44', cls: 'topcar' })}
+        <div class="row3"><button data-a="lock">잠금</button><button data-a="trunk">트렁크</button></div></div>
+      <div class="cd map"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><rect width="200" height="200" fill="#dbe7f3"/><path d="M0 70H200M70 0V200M0 150Q100 140 200 156" stroke="#fff" stroke-width="10"/><path d="M30 190 Q60 120 110 112 T170 30" stroke="#1971c2" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="170" cy="30" r="6" fill="#e03131"/></svg>
+        <div class="eta"><b>집까지 12분</b><small>8.4 km · 도착 ${clock()}</small></div></div>
+      <div class="cd"><div class="h6">미홈 · 집</div><div class="rows">${DEV.map(([n, s], i) => `<div class="row"><span>${n}<small>${s}</small></span><button class="tg ${mi.on.has(i) ? 'on' : ''}" data-a="dev" data-v="${i}" aria-label="${n}"></button></div>`).join('')}</div></div></div>
+    <div class="bar2"><button data-a="scene" data-v="arrive">도착 전 준비</button><button data-a="scene" data-v="leave">외출</button><button data-a="scene" data-v="whisper">속삭임 음성</button></div></div>`);
+}
+const actHOME = {
+  dev(v) { v = +v; mi.on.has(v) ? mi.on.delete(v) : mi.on.add(v); q(`[data-a=dev][data-v="${v}"]`).classList.toggle('on', mi.on.has(v)); note(`${DEV[v][0]} ${mi.on.has(v) ? '켜짐' : '꺼짐'}`); },
+  scene(v) { const set = v === 'arrive' ? [0, 1, 2, 4] : v === 'leave' ? [] : null;
+    if (set) { mi.on = new Set(set); st().querySelectorAll('[data-a=dev]').forEach(b => b.classList.toggle('on', mi.on.has(+b.dataset.v))); note(v === 'arrive' ? '도착 10분 전 장면 실행 (시연 예시)' : '외출 장면: 모두 끔'); }
+    else note('속삭임 모드: “현관 불 켜 줘” · HyperOS 1.16'); },
+  lock() { note('차량 잠금 (시연)'); }, trunk() { note('트렁크 열림 (시연)'); },
+};
+
+/* ── 지커 7X: 밝은 테마 · 모드 카드 · 하단 공조 독 ── */
+const REST = [
+  [['공조', '21°C 유지'], ['실내 조명', '3,000K 40%'], ['2열', '평탄화'], ['전원', '외부 전원 공급']],
+  [['1열 시트', '38° 리클라이닝'], ['조명', '2,700K 10%'], ['마사지', '웨이브 · 약'], ['매직글라스', '불투명 70%']],
+  [['창문 · 선루프', '닫힘'], ['사이드미러', '접힘'], ['와이퍼', '정지'], ['공조', '내기 순환']],
+  [['2열 시트', '34° 라운지'], ['다리 받침', '전개'], ['조명', '2,700K 20%'], ['음향', '2열 존']],
+];
+const RESTBP = [{ parts: ['ac', 'am', 'rs', 'bt'], rFold: true }, { parts: ['fs', 'am', 'gl'], fRec: 38, glass: .7 }, { parts: ['mr', 'gl', 'ac'] }, { parts: ['rs', 'am', 'sp'], rRec: 34, zone: 'rear' }];
+const zk = { set: 21.5 };
+function restRender() {
+  H(`<div class="zk"><div class="st"><span>휴식</span><span style="flex:1"></span><span>5G</span><span>78%</span><span>${clock()}</span></div>
+    <div class="main"><div class="scene3d"><span class="pill" id="zkPill">모드를 고르세요</span>
+      ${CAR_SIDE({ color: '#c9d3de', ground: 'light', style: 'width:100%;height:70%' })}</div>
+      <div class="mc">${[['캠핑', '공조 · 실내등 유지', '<path d="M3 20l9-15 9 15z"/><path d="M12 5v15"/>'], ['웰니스', '조명 낮춤 · 마사지', '<path d="M12 21c-4-3-7-6-7-10a7 7 0 0 1 14 0c0 4-3 7-7 10z"/>'], ['세차', '창문 · 미러 · 와이퍼', '<path d="M12 3c3 4 5 7 5 10a5 5 0 0 1-10 0c0-3 2-6 5-10z"/>'], ['라운지', '2열 눕힘 · 다리 받침', '<path d="M4 18h16M6 18V9h5l3 5h4l2 4"/>']].map(([t, s, ic], i) => `<button class="m" data-a="mode" data-v="${i}">${I(ic)}<div>${t}<small>${s}</small></div></button>`).join('')}</div></div>
+    <div class="dk">${I('<rect x="3" y="9" width="18" height="8" rx="3"/><path d="M6 9l2-4h8l2 4"/>')}${I('<path d="M7 3c0 3 2 3 2 6s-2 3-2 6M12 3c0 3 2 3 2 6s-2 3-2 6"/>')}${I('<path d="M4 10h16M6 14h12M9 18h6"/>')}<span><button data-a="tmp" data-v="-0.5" aria-label="온도 낮추기">‹</button> <b id="zkT">${zk.set.toFixed(1)}</b> <button data-a="tmp" data-v="0.5" aria-label="온도 높이기">›</button></span>${I('<circle cx="12" cy="12" r="2"/><path d="M12 10c0-4 2-6 4-6M14 12c4 0 6 2 6 4M12 14c0 4-2 6-4 6M10 12c-4 0-6-2-6-4"/>')}<span>LOW</span>${I('<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>')}${I('<path d="M4 9h4l5-4v14l-5-4H4z"/>')}</div></div>`);
+}
+const actREST = {
+  mode(v) { v = +v; st().querySelectorAll('[data-a=mode]').forEach(b => b.classList.toggle('on', +b.dataset.v === v)); txt('#zkPill', REST[v].map(r => r[1]).slice(0, 2).join(' · '));
+    setBP(RESTBP[v]); ecnShow(v); note(`${['캠핑', '웰니스', '세차', '라운지'][v]} 모드 · 1탭으로 ${REST[v].length}개 항목`); },
+  tmp(d) { zk.set = Math.max(16, Math.min(28, zk.set + +d)); txt('#zkT', zk.set.toFixed(1)); },
+};
+
+const MODES = [
+{ id:'theme', name:'캐릭터 테마', color:'#FFD43B', parked:false, skin:'hy', icon:I('<path d="M12 3l2.4 5.3 5.6.6-4.2 3.8 1.2 5.6L12 15.6 7 18.3l1.2-5.6L4 8.9l5.6-.6z"/>'),
+  credit:['현대차 × 포켓몬코리아 디스플레이 테마', '2026.02 출시 · ccNC 듀얼 12.3″ · 설정 → 디스플레이 테마에서 구매·적용 · 블루링크 스토어 유료(보도 기준 2만9,900원)', 'https://www.hyundaimotorgroup.com/ko/news/CONT0000000000203675'],
+  bp:{ parts:['cl','cd','tc'] }, ecn:[['A1','계기판','바늘 색·배경 캐릭터·차량 아이콘'],['A2','홈 화면','카드 6종 캐릭터 일러스트'],['A2','시동 애니메이션','캐릭터 등장'],['T1','구매·설치','블루링크 스토어 → OTA']],
+  hint:'홈 카드 중 ‘설정’을 눌러 테마를 구매·적용해 보세요', render(){ hy.page = 'home'; hyRender(); }, act: actHY,
+  steps:[[500,()=>actHY.card(5)],[1300,()=>actHY.buy(THEMES[0].id)],[2700,()=>actHY.apply(THEMES[0].id)],[6400,()=>actHY.card(5)],[7000,()=>actHY.buy(THEMES[1].id)],[8400,()=>actHY.apply(THEMES[1].id)],[11600,()=>note('설정에서 언제든 기본 테마로')]] },
+{ id:'pet', name:'펫 모드', color:'#66D9E8', parked:true, skin:'ts', clu:'cluOff', icon:I('<circle cx="8" cy="6" r="1.8"/><circle cx="16" cy="6" r="1.8"/><circle cx="4.5" cy="11" r="1.8"/><circle cx="19.5" cy="11" r="1.8"/><path d="M8 17c0-2.8 1.8-5 4-5s4 2.2 4 5c0 2-1.8 3-4 3s-4-1-4-3z"/>'),
+  credit:['Tesla 펫(도그) 모드 · 캠프 모드', '주차 중 실내 온도 유지 · 캠프 모드는 USB·저전압 전원 유지, 감시 모드·경보 꺼짐 · 화면 구성은 모델Y 시승 영상 참고', 'https://www.tesla.com/ownersmanual/modely/en_us/GUID-4F3599A1-20D9-4A49-B4A0-5261F957C096.html'],
+  bp:{ parts:['ac'] }, ecn:[['V1','공조','설정 온도 유지'],['A2','중앙 디스플레이','차 밖에서 보이는 큰 안내 화면'],['E1','배터리','정차 중 공조 전력 공급'],['—','캠프 모드','USB·12V 전원 유지, 감시 모드 꺼짐']],
+  hint:'공조의 유지 끔 · 유지 · 펫 · 캠프를 눌러 보세요', render(){ ts.seg = 'off'; petRender(); }, act: actPET,
+  steps:[[700,()=>actPET.seg('pet')],[3600,()=>actPET.closeFull()],[4000,()=>actPET.seg('camp')]] },
+{ id:'show', name:'라이트 쇼', color:'#FF6B6B', parked:true, skin:'ts', clu:'cluOff', icon:I('<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>'),
+  credit:['Tesla 토이박스 · 라이트 쇼 · Grok', '토이박스(컬러라이저·붐박스·라이트 쇼) → 쇼·예약 시간·볼륨 선택 후 확인 · 화면 구성은 모델Y 토이박스 시승 영상 참고 · Grok은 2025.07 미국부터', 'https://www.tesla.com/ownersmanual/models/en_us/GUID-F6E2CD5E-F226-4167-AC48-BD021D1FFDAB.html'],
+  bp:{ parts:['hl','mr','sp'] }, ecn:[['L1','헤드램프·주간등','음악 박자에 맞춰 점멸'],['M1','사이드미러','접힘·펼침 동작'],['S1','스피커','외부 재생'],['—','컬러라이저','화면 속 차량 색 변경']],
+  hint:'토이박스 타일을 눌러 보세요 · 컬러라이저는 누를 때마다 색이 바뀝니다', render(){ showRender(); }, act: actSHOW,
+  steps:[[500,()=>actSHOW.tile(2)],[1400,()=>actSHOW.tile(2)],[2400,()=>actSHOW.tile(4)],[3600,()=>actSHOW.chip(1)],[4400,()=>actSHOW.lsOk()],[7600,()=>note('AI 비서 Grok: 대화에서 차량 기능 명령까지')]] },
+{ id:'cinema', name:'영화관', color:'#4DABF7', parked:true, skin:'hw', icon:I('<rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 20.5h8"/>'),
+  credit:['화웨이 × AITO(问界) M9 · 하모니OS', '천장 32″ 스크린 · 3개 화면 + 2열 · 세 손가락으로 화면 이어보기 · 영상은 정차 중만 · 화면 구성은 M9 시승 영상 참고', 'https://www.autohome.com.cn/ask/24260730.html'],
+  bp:{ parts:['rf','pj','gl','sp','rs'] }, ecn:[['C1','천장 스크린 32″','90° 전개'],['C2','프로젝터','투영'],['D1','매직글라스','암전'],['S1','스피커','좌석 존'],['—','화면 이어보기','세 손가락 → 다른 화면']],
+  hint:'영상 카드를 끌어 다른 화면에 놓거나, 화면 이름을 누르세요', render(){ hw.roof = false; hw.at = 'center'; hw.dark = false; cinemaRender(); }, act: actCIN,
+  steps:[[500,()=>actCIN.roof()],[1900,()=>actCIN.glass()],[3300,()=>actCIN.send('roof')],[4800,()=>actCIN.send('rl')],[6200,()=>note('기어를 D로 바꾸면 영상 자동 잠금')]] },
+{ id:'family', name:'가족', color:'#FFA94D', parked:false, skin:'li', clu:'cluLi', icon:I('<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>'),
+  credit:['리오토(理想) L9 · Li OS', '중앙·조수석 듀얼 화면 · 천장 후석 스크린 21.4″ 3K · 2열 콘솔 냉장고 0~7° / 보온 35~50° · 화면 구성은 L9 시승 영상 참고', 'https://kr-asia.com/is-li-autos-commitment-to-maximizing-user-value-its-moat'],
+  bp:{ parts:['fr','rf','rs','sp'], zone:'rear' }, ecn:[['G1','냉장고','냉장 0~7° / 보온 35~50°'],['C1','후석 스크린','천장에서 전개'],['B2','2열 시트','마사지 · 통풍'],['S1','스피커','2열 존']],
+  hint:'냉장고 온도 −/+ · 냉장/보온, 후석 스크린·마사지를 눌러 보세요', render(){ Object.assign(li, { fr: 4, mode: 'cold', rs: false, ms: false, vt: false }); familyRender(); }, act: actFAM,
+  steps:[[500,()=>actFAM.tog('rs')],[1500,()=>actFAM.poster(2)],[2600,()=>actFAM.tog('ms')],[3700,()=>actFAM.frm('warm')],[4800,()=>actFAM.fr(2)]] },
+{ id:'ai', name:'AI 비서', color:'#69DB7C', parked:false, skin:'nio', clu:'cluZk', icon:I('<path d="M12 3v3M12 18v3M4.2 7.5l2.6 1.5M17.2 15l2.6 1.5M4.2 16.5l2.6-1.5M17.2 9l2.6-1.5"/><circle cx="12" cy="12" r="4"/>'),
+  credit:['NIO · NOMI', '대시보드 위 얼굴형 AI가 말한 좌석 쪽으로 회전 · NOMI GPT(2024.04)로 대화·조명 조합 · 화면 구성은 ET5 시승 영상 참고', 'https://www.nio.com/blog/history-behind-nomi'],
+  bp:{ parts:['nm','cm','am'] }, ecn:[['N1','NOMI','말한 좌석 방향으로 회전·표정'],['H1','실내 카메라·마이크','화자 위치 인식'],['E2','앰비언트 라이트','대화로 색 변경']],
+  hint:'말하는 좌석을 고르고, 문장을 눌러 NOMI에게 말해 보세요', render(){ aiRender(); }, act: actAI,
+  steps:[[600,()=>actAI.from('R')],[1600,()=>actAI.say(0)],[3600,()=>actAI.from('L')],[4600,()=>actAI.say(3)]] },
+{ id:'home', name:'홈 연결', color:'#FF922B', parked:false, skin:'mi', clu:'cluMi', icon:I('<path d="M3 12l9-8 9 8"/><path d="M9 21v-6h6v6"/>'),
+  credit:['샤오미 YU7 · HyperOS', '중앙 화면 카드 3장(차량·내비·앱) · 앞유리 아래 하이퍼비전 띠 · 사람×차×집 생태계 · 화면 구성은 YU7 시승 영상 참고', 'https://www.mi.com/global/event/human-car-home-launch-event/'],
+  bp:{ parts:['hv','tc','cd'] }, ecn:[['A3','하이퍼비전','앞유리 아래 파노라마 띠'],['T1','통신 모듈','집 기기 원격 제어'],['A2','중앙 디스플레이','카드 3장 · 미홈']],
+  hint:'미홈 기기 토글, ‘도착 전 준비’ 장면을 눌러 보세요', render(){ mi.on = new Set(); homeRender(); }, act: actHOME,
+  steps:[[600,()=>actHOME.dev(1)],[1500,()=>actHOME.scene('arrive')],[3200,()=>actHOME.scene('whisper')]] },
+{ id:'rest', name:'휴식 모드', color:'#B197FC', parked:true, skin:'zk', clu:'cluZk', icon:I('<path d="M20 13.5A8 8 0 1 1 10.5 4a6.5 6.5 0 0 0 9.5 9.5z"/>'),
+  credit:['지커(ZEEKR) 7X · 캠핑·웰니스·세차 모드', '밝은 테마 화면 · 하단 공조 독 · 2열 다리 받침 휴식 · 11/22 매장 답사 + 지커 7X 시승 영상 참고 · 답사 불만: 메뉴가 깊고 경로가 많음', 'https://www.zeekrlife.com/en-nz/posts/inner-beauty-how-the-zeekr-009-is-redefining-luxury-travel-in-the-electric-age'],
+  bp:{ parts:['fs','ac','am'] }, ecn:[['B1','1열 시트','14° → 38° 리클라이닝'],['B2','2열 시트','라운지 34° · 다리 받침'],['D1','매직글라스','불투명 70%'],['E2','앰비언트','2,700K 10%'],['M1','세차','미러 접힘 · 창문 닫힘']],
+  hint:'모드 카드를 누르면 시트·조명·유리가 한 번에 바뀝니다', render(){ zk.set = 21.5; restRender(); }, act: actREST,
+  steps:[[400,()=>actREST.mode(0)],[1900,()=>actREST.mode(1)],[3400,()=>actREST.mode(2)],[4900,()=>actREST.mode(3)],[6200,()=>note('답사 불만 “메뉴가 깊다” → 1탭으로')]] },
+];
+
+/* ── 테마 적용: 계기판 바늘·배경·차량 아이콘 · 시동 애니메이션 ── */
+let themeAc = null;
+function applyTheme(t) { themeAc = t ? t.color : null;
+  const w = $('#wall'); w.classList.toggle('on', !!t);
+  $('#wallChr').innerHTML = t ? `<span class="a1">${art(t, 2)}</span><span class="a2">${art(t, 3)}</span>` : '';
+  w.style.background = t ? t.wall : ''; const eg = document.getElementById('egoB'); if (eg) eg.setAttribute('fill', t ? t.color : '#10141a'); paint(); }
+function bootAll(t, after) {
+  const d = $('#dash'); d.querySelector('.bootAll')?.remove();
+  d.insertAdjacentHTML('beforeend', `<div class="bootAll" style="--ac:${t.color}"><div class="sweep"></div><div class="hz"></div><div class="who">${art(t, 3)}</div><div class="nm">${t.name.toUpperCase()}</div></div>`);
+  const tk = setTimeout(() => { applyTheme(t); after && after(); const b = d.querySelector('.bootAll'); if (b) { b.classList.add('out'); setTimeout(() => b.remove(), 600); } }, 1700); timers.push(tk);
+}
+
+/* ── 엔진: 직접 조작이 기본, 자동 시연은 같은 동작을 순서대로 실행 ── */
+let cur = -1, timers = [], auto = false, playing = false, gear = 'P', hist = [], raf = 0;
+const HOLD = 1600;
+const dur = m => m.steps[m.steps.length - 1][0] + HOLD;
+function paint() { const m = MODES[cur]; document.documentElement.style.setProperty('--ac', themeAc || (m ? m.color : '#7fd1ff')); }
+function lockCheck() { const m = MODES[cur]; $('#cid').classList.toggle('locked', !!(m && m.parked && gear !== 'P')); }
+function setGear(g) { gear = g; gearUI(g); setSpeed(g === 'D' ? 42 : 0); setPower(g === 'D' ? 18 : 0); $('#zkSp').textContent = g === 'D' ? 42 : 0; $('#miSp').textContent = g === 'D' ? 42 : 0; lockCheck(); }
+function ecnList(m) { $('#ecn').innerHTML = m ? m.ecn.map(([c, a, b]) => `<li><code>${c}</code><div><span>${a}</span><small>${b}</small></div></li>`).join('') : '<li class="on"><code>—</code><div><span>모드를 고르면 바뀌는 부품이 여기 표시됩니다</span></div></li>';
+  $('#ecnNo').textContent = m ? `CP-01-${String(cur + 1).padStart(2, '0')}` : 'CP-01'; $('#tbMode').textContent = m ? m.name : '대기'; $('#tbSheet').textContent = `SHEET ${cur + 1}/8`; }
+function ecnShow(k) { [...document.querySelectorAll('#ecn li')].forEach((l, i) => l.classList.toggle('on', k == null || i <= k)); }
+function stop() { timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(raf); playing = false; playLbl(false); }
+function home() {
+  stop(); cur = -1; applyTheme(null); $('#dash').dataset.skin = 'gen'; cluMode(null); setBP({}); ecnList(null); lockCheck();
+  H(''); $('#stage').innerHTML = `<div class="scene ui" style="display:grid;grid-template-columns:repeat(4,1fr);gap:3%;align-content:center">${MODES.map((m, i) => `<button class="pane" data-i="${i}" style="aspect-ratio:1.5;display:grid;place-items:center;gap:4px;color:#cfd6de"><span style="width:clamp(18px,2.2vw,28px);display:block;color:${m.color}">${m.icon}</span><span style="font-size:clamp(10px,1vw,13px)">${m.name}</span></button>`).join('')}</div>`;
+  $('#appName').textContent = '홈'; document.querySelectorAll('#dock button').forEach(b => b.setAttribute('aria-pressed', 'false'));
+  $('#credit').textContent = '사례를 고른 뒤 화면을 직접 눌러 조작하세요. 순서대로 보려면 자동 재생을 켜세요.'; renderCase(null); $('#hint').textContent = ''; $('#prog').style.width = '0';
+}
+function open(i, play, fromHist) {
+  stop(); if (!fromHist && cur !== i) hist.push(cur);
+  cur = (i + MODES.length) % MODES.length; const m = MODES[cur];
+  applyTheme(m.id === 'theme' ? hy.theme : null);
+  $('#dash').dataset.skin = m.skin; cluMode(m.clu || null); $('#dash').querySelector('.bootAll')?.remove();
+  paint(); $('#stage').innerHTML = '<div class="scene"></div>'; m.render();
+  $('#appName').textContent = m.name;
+  document.querySelectorAll('#dock button').forEach((b, k) => b.setAttribute('aria-pressed', k === cur));
+  document.querySelector(`#dock button[data-i="${cur}"]`).scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+  $('#credit').textContent = ''; renderCase(m); document.querySelectorAll('#bench tr[data-i]').forEach(r => r.classList.toggle('on', +r.dataset.i === cur));
+  $('#hint').textContent = m.hint;
+  setBP(m.bp); ecnList(m); ecnShow(); lockCheck(); $('#prog').style.width = '0';
+  if (!play) return;
+  playing = true; playLbl(true);
+  m.steps.forEach(([t, fn]) => timers.push(setTimeout(() => { try { fn(); } catch (e) { /* 장면이 바뀐 뒤 늦게 온 동작은 무시 */ } }, t)));
+  const D = dur(m), t0 = performance.now();
+  const tick = () => { const p = Math.min(1, (performance.now() - t0) / D); $('#prog').style.width = (p * 100) + '%'; if (p < 1) raf = requestAnimationFrame(tick); else { playing = false; playLbl(false); } }; tick();
+  if (auto) timers.push(setTimeout(() => open(cur + 1, true), D));
+}
+function playLbl(on) { $('#playOne').innerHTML = on ? `${PAUSE}재생 멈춤` : `${PLAY}이 사례만 재생`; }
+function setAuto(v) { auto = v; $('#auto').setAttribute('aria-pressed', v); $('#autoIc').innerHTML = v ? PAUSE : PLAY; $('#autoTx').textContent = v ? '자동 재생 멈춤' : '8개 사례 자동 재생'; if (v) open(cur < 0 ? 0 : cur + 1, true); else stop(); }
+function takeOver() { if (playing || auto) { if (auto) setAuto(false); else stop(); note('직접 조작으로 전환'); } }
+
+buildCluster(); buildBP();
+$('#autoIc').innerHTML = PLAY;
+$('#autoIc').innerHTML = PLAY; playLbl(false);
+$('#dock').onclick = e => { const b = e.target.closest('button'); if (b) { if (auto) setAuto(false); open(+b.dataset.i, false); } };
+$('#stage').addEventListener('click', e => {
+  const h = e.target.closest('button[data-i]'); if (h && cur < 0) { open(+h.dataset.i, false); return; }
+  const b = e.target.closest('[data-a]'); if (!b || cur < 0 || b.hasAttribute('disabled')) return;
+  if (MODES[cur].parked && gear !== 'P') return;
+  takeOver(); const f = MODES[cur].act[b.dataset.a]; if (f) f.call(MODES[cur].act, b.dataset.v, b);
+});
+// 끌어다 놓기: 화웨이 ‘세 손가락으로 밀기’를 마우스·터치 드래그로
+{ let drag = null;
+  $('#stage').addEventListener('pointerdown', e => { const d = e.target.closest('[data-drag]'); if (!d) return; e.preventDefault();
+    const r = d.getBoundingClientRect(); drag = { el: d.cloneNode(true), dx: e.clientX - r.left, dy: e.clientY - r.top };
+    Object.assign(drag.el.style, { position: 'fixed', left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', zIndex: 99, pointerEvents: 'none', opacity: .9, transform: 'scale(.9)', boxShadow: '0 20px 40px #000a' });
+    document.body.appendChild(drag.el); });
+  addEventListener('pointermove', e => { if (!drag) return; drag.el.style.left = e.clientX - drag.dx + 'px'; drag.el.style.top = e.clientY - drag.dy + 'px';
+    document.querySelectorAll('[data-drop]').forEach(t => t.classList.toggle('hov', t === document.elementFromPoint(e.clientX, e.clientY)?.closest('[data-drop]'))); });
+  addEventListener('pointerup', e => { if (!drag) return; drag.el.remove(); drag = null; const t = document.elementFromPoint(e.clientX, e.clientY)?.closest('[data-drop]');
+    document.querySelectorAll('[data-drop]').forEach(x => x.classList.remove('hov')); if (t && cur >= 0 && MODES[cur].act.send) { takeOver(); MODES[cur].act.send(t.dataset.drop); } }); }
+$('#auto').onclick = () => setAuto(!auto);
+$('#playOne').onclick = () => { if (cur < 0) return open(0, true); playing ? stop() : open(cur, true, true); };
+$('#kHome').onclick = () => { setAuto(false); home(); };
+$('#kBack').onclick = () => { const p = hist.pop(); if (p == null || p < 0) home(); else open(p, false, true); };
+$('#kGear').onclick = () => setGear(gear === 'P' ? 'D' : 'P');
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input')) return;
+  if (e.key >= '1' && e.key <= '8') open(+e.key - 1, false);
+  else if (e.key === 'ArrowRight') open(cur + 1, false); else if (e.key === 'ArrowLeft') open(cur < 0 ? MODES.length - 1 : cur - 1, false);
+  else if (e.key === ' ' && !e.target.closest('button')) { e.preventDefault(); setAuto(!auto); }
+});
+const tickClock = () => { $('#clock').textContent = clock(); document.querySelectorAll('.miC').forEach(e => e.textContent = clock()); }; tickClock(); setInterval(tickClock, 15000);
+gearUI('P'); setPower(0);
+
+/* 각 사 로고: 식별 목적의 상표 사용. 원본 Simple Icons(CC0)·Wikimedia Commons, 단색으로 정리 */
+const LOGO = {
+"hyundai": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" fill-rule=\"evenodd\" aria-hidden=\"true\"><path d=\"M12 18.1622c-6.6275 0-12-2.7586-12-6.163 0-3.4028 5.3725-6.1614 12-6.1614 6.6278 0 12 2.7586 12 6.1614 0 3.4044-5.3722 6.163-12 6.163zM7.6023 7.17C3.701 7.9784.973 9.8302.973 11.9844c0 1.1929.8382 2.2932 2.248 3.1757.1174.0724.1941.0862.251.0826.1019-.006.1593-.0698.201-.146.028-.0485.0631-.1225.0972-.1968.4601-1.0834 2.0776-4.8333 4.2023-7.3758a1.1775 1.1775 0 0 0 .1048-.1461c.046-.084.0356-.1513.0006-.192-.0593-.0647-.2247-.065-.4756-.016zM9.742 8.8995c-1.1728 2.8492 1.0473 2.4961 1.6478 2.3637 1.0203-.2258 1.9944-.6128 2.7746-.925 2.2216-.8887 3.4012-1.7804 3.7925-2.123a1.9839 1.9839 0 0 0 .1076-.0988c.0557-.058.0976-.1192.0976-.2002 0-.0936-.081-.1687-.2374-.2231-.012-.0049-.0517-.021-.0641-.025-1.698-.5415-3.724-.8563-5.9016-.8563-.0168 0-.0586-.0022-.1169 0-.2608.0078-.5509.0664-.787.1888-.7777.4049-1.1163 1.4235-1.313 1.899zm10.5851.0037c-.0268.0487-.0612.1224-.0962.1974-.4599 1.0826-2.0774 4.831-4.2018 7.3733-.0515.063-.0796.1031-.1042.1467-.0492.0846-.0388.1535 0 .1935.0572.0641.2235.0654.474.0157 3.8998-.81 6.628-2.6606 6.628-4.8149 0-1.1925-.836-2.2928-2.2472-3.1745-.1161-.073-.1934-.0871-.25-.083-.1028.0067-.16.0699-.2026.1458zM14.258 15.099c1.173-2.849-1.0483-2.494-1.6467-2.3622-1.0218.225-1.996.613-2.7757.924-2.2226.8883-3.4017 1.782-3.7944 2.1234-.0468.0428-.0833.0742-.1066.0995-.0564.0573-.0967.1178-.0967.2007 0 .0923.08.1688.2362.2229.012.0048.0511.0213.0657.0255 1.696.54 3.722.8557 5.9.8557.0177 0 .0592.0016.1178 0 .2609-.0081.5522-.0677.7871-.1888.7781-.4052 1.1169-1.4234 1.3133-1.9007z\"/></svg>",
+"tesla": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" fill-rule=\"evenodd\" aria-hidden=\"true\"><path d=\"M12 5.362l2.475-3.026s4.245.09 8.471 2.054c-1.082 1.636-3.231 2.438-3.231 2.438-.146-1.439-1.154-1.79-4.354-1.79L12 24 8.619 5.034c-3.18 0-4.188.354-4.335 1.792 0 0-2.146-.795-3.229-2.43C5.28 2.431 9.525 2.34 9.525 2.34L12 5.362l-.004.002H12v-.002zm0-3.899c3.415-.03 7.326.528 11.328 2.28.535-.968.672-1.395.672-1.395C19.625.612 15.528.015 12 0 8.472.015 4.375.61 0 2.349c0 0 .195.525.672 1.396C4.674 1.989 8.585 1.435 12 1.46v.003z\"/></svg>",
+"huawei": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" fill-rule=\"evenodd\" aria-hidden=\"true\"><path d=\"M3.67 6.14S1.82 7.91 1.72 9.78v.35c.08 1.51 1.22 2.4 1.22 2.4 1.83 1.79 6.26 4.04 7.3 4.55 0 0 .06.03.1-.01l.02-.04v-.04C7.52 10.8 3.67 6.14 3.67 6.14zM9.65 18.6c-.02-.08-.1-.08-.1-.08l-7.38.26c.8 1.43 2.15 2.53 3.56 2.2.96-.25 3.16-1.78 3.88-2.3.06-.05.04-.09.04-.09zm.08-.78C6.49 15.63.21 12.28.21 12.28c-.15.46-.2.9-.21 1.3v.07c0 1.07.4 1.82.4 1.82.8 1.69 2.34 2.2 2.34 2.2.7.3 1.4.31 1.4.31.12.02 4.4 0 5.54 0 .05 0 .08-.05.08-.05v-.06c0-.03-.03-.05-.03-.05zM9.06 3.19a3.42 3.42 0 00-2.57 3.15v.41c.03.6.16 1.05.16 1.05.66 2.9 3.86 7.65 4.55 8.65.05.05.1.03.1.03a.1.1 0 00.06-.1c1.06-10.6-1.11-13.42-1.11-13.42-.32.02-1.19.23-1.19.23zm8.299 2.27s-.49-1.8-2.44-2.28c0 0-.57-.14-1.17-.22 0 0-2.18 2.81-1.12 13.43.01.07.06.08.06.08.07.03.1-.03.1-.03.72-1.03 3.9-5.76 4.55-8.64 0 0 .36-1.4.02-2.34zm-2.92 13.07s-.07 0-.09.05c0 0-.01.07.03.1.7.51 2.85 2 3.88 2.3 0 0 .16.05.43.06h.14c.69-.02 1.9-.37 3-2.26l-7.4-.25zm7.83-8.41c.14-2.06-1.94-3.97-1.94-3.98 0 0-3.85 4.66-6.67 10.8 0 0-.03.08.02.13l.04.01h.06c1.06-.53 5.46-2.77 7.28-4.54 0 0 1.15-.93 1.21-2.42zm1.52 2.14s-6.28 3.37-9.52 5.55c0 0-.05.04-.03.11 0 0 .03.06.07.06 1.16 0 5.56 0 5.67-.02 0 0 .57-.02 1.27-.29 0 0 1.56-.5 2.37-2.27 0 0 .73-1.45.17-3.14z\"/></svg>",
+"aito": "<svg viewBox=\"0 0 32 32\" fill=\"currentColor\" fill-rule=\"evenodd\" aria-hidden=\"true\"><g transform=\"translate(-6014 -236)\"> <g transform=\"translate(3177.598 121.809)\"> <path d=\"M4.069,23.489l-3.4-3.509A2.413,2.413,0,0,1,0,18.3v-5.14H3.018v5.488a1.546,1.546,0,0,0,.432,1.08l1.162,1.2a.576.576,0,0,0,.414.179.57.57,0,0,0,.415-.179l1.162-1.2a1.542,1.542,0,0,0,.435-1.08V13.165h3.014V18.3a2.4,2.4,0,0,1-.67,1.675L5.987,23.489a1.257,1.257,0,0,1-.961.5A1.253,1.253,0,0,1,4.069,23.489ZM8.711,12.643A.839.839,0,0,1,8.4,12.53a.669.669,0,0,1-.224-.234.627.627,0,0,1-.078-.309.635.635,0,0,1,.31-.533.853.853,0,0,1,.3-.109,1.913,1.913,0,0,1,.324-.021,1.842,1.842,0,0,1,.322.021.874.874,0,0,1,.309.109.635.635,0,0,1,.305.533A.577.577,0,0,1,9.9,12.3a.63.63,0,0,1-.222.234.809.809,0,0,1-.31.114,1.9,1.9,0,0,1-.327.021A1.954,1.954,0,0,1,8.711,12.643Zm.09-.974a.567.567,0,0,0-.2.068.3.3,0,0,0-.152.254.283.283,0,0,0,.036.142.317.317,0,0,0,.11.116.575.575,0,0,0,.2.067,1.327,1.327,0,0,0,.242.017,1.3,1.3,0,0,0,.242-.017.537.537,0,0,0,.2-.067.334.334,0,0,0,.113-.119.273.273,0,0,0,.037-.139.307.307,0,0,0-.152-.254.6.6,0,0,0-.2-.068,2.093,2.093,0,0,0-.476,0Zm-2.887.94V11.73H5.152v-.35h1.9v.35H6.293v.879Zm-2.3,0v-1.23h.38v1.23Zm-1.654,0L1.3,11.925a.032.032,0,0,0-.019-.007c-.006,0-.014,0-.015.007-.224.227-.442.454-.661.681H.078q.541-.556,1.079-1.116a.173.173,0,0,1,.247,0c.359.372.721.745,1.079,1.116Zm5.081-1.782V5.335A1.546,1.546,0,0,0,6.6,4.255l-1.162-1.2a.57.57,0,0,0-.415-.177.577.577,0,0,0-.414.177L3.45,4.255a1.55,1.55,0,0,0-.432,1.08v5.488H0V5.684A2.414,2.414,0,0,1,.671,4.009L4.069.5A1.254,1.254,0,0,1,5.026,0a1.258,1.258,0,0,1,.961.5L9.382,4.009a2.406,2.406,0,0,1,.67,1.675v5.14Z\" transform=\"translate(2847.376 118.197)\" stroke=\"rgba(0,0,0,0)\" stroke-miterlimit=\"10\" stroke-width=\"1\"/> </g> </g></svg>",
+"liauto": "<svg viewBox=\"0 0 49 20\" fill=\"currentColor\" fill-rule=\"evenodd\" aria-hidden=\"true\"><path d=\"M38.3666 0.736389L43.2286 9.57411H28.2074L23.3684 0.736389H38.3666ZM24.1257 11.0241C22.4057 11.0241 20.617 10.8629 19.5162 9.91939C18.5987 9.20598 18.0941 8.37744 17.5667 7.43397C17.452 7.24681 16.1277 4.82963 15.106 2.96474L15.1055 2.96381C14.4929 1.84564 13.9891 0.926227 13.9204 0.80549H0C0.500179 1.7225 1.00036 2.64336 1.5011 3.56527L1.50114 3.56535L1.50117 3.56539C2.72228 5.81354 3.94676 8.06789 5.1828 10.2876C6.69629 13.0494 8.14103 15.6273 10.7783 17.5144C12.0399 18.4577 13.3698 19.0794 14.9294 19.4707C16.4659 19.839 18.0254 19.8849 19.6076 19.8849H31.9917L27.1299 11.0241H24.1257ZM29.0105 11.0011L33.8725 19.8849H48.8707L43.9857 11.0011H29.0105Z\"/></svg>",
+"nio": "<svg viewBox=\"66.00029223 90.04928129 367.55873783 343.67600791\" fill=\"currentColor\" fill-rule=\"evenodd\" aria-hidden=\"true\"><path d=\"m334.64 261.9c-12.44-12.44-11.39-12-29-12h-111.64c-17.62 0-16.57-.43-29 12l-59.52 59.53a161.1 161.1 0 0 0 60.34 65.93c15.25-15.24 61-60.95 68.57-68.57 6.25-6.24 9-8.66 12.39-9.7a9.87 9.87 0 0 1 3-.56 9.71 9.71 0 0 1 3 .56c3.39 1 6.15 3.46 12.39 9.7l68.57 68.57a161.06 161.06 0 0 0 60.35-65.93z\"/><path d=\"m173.62 244.05c4.49-4.85 3.86-9 8.26-20.37a72.81 72.81 0 0 1 135.86 0c4.41 11.41 3.78 15.52 8.27 20.37s9 5.84 23.28 5.84h61.63a161.11 161.11 0 0 0 -322.21 0h61.63c14.3 0 18.9-1.11 23.28-5.84\"/></svg>",
+"xiaomi": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" fill-rule=\"evenodd\" aria-hidden=\"true\"><path d=\"M12 0C8.016 0 4.756.255 2.493 2.516.23 4.776 0 8.033 0 12.012c0 3.98.23 7.235 2.494 9.497C4.757 23.77 8.017 24 12 24c3.983 0 7.243-.23 9.506-2.491C23.77 19.247 24 15.99 24 12.012c0-3.984-.233-7.243-2.502-9.504C19.234.252 15.978 0 12 0zM4.906 7.405h5.624c1.47 0 3.007.068 3.764.827.746.746.827 2.233.83 3.676v4.54a.15.15 0 0 1-.152.147h-1.947a.15.15 0 0 1-.152-.148V11.83c-.002-.806-.048-1.634-.464-2.051-.358-.36-1.026-.441-1.72-.458H7.158a.15.15 0 0 0-.151.147v6.98a.15.15 0 0 1-.152.148H4.906a.15.15 0 0 1-.15-.148V7.554a.15.15 0 0 1 .15-.149zm12.131 0h1.949a.15.15 0 0 1 .15.15v8.892a.15.15 0 0 1-.15.148h-1.949a.15.15 0 0 1-.151-.148V7.554a.15.15 0 0 1 .151-.149zM8.92 10.948h2.046c.083 0 .15.066.15.147v5.352a.15.15 0 0 1-.15.148H8.92a.15.15 0 0 1-.152-.148v-5.352a.15.15 0 0 1 .152-.147Z\"/></svg>",
+"zeekr": "<svg viewBox=\"0 0 29 29\" fill=\"currentColor\" fill-rule=\"evenodd\" aria-hidden=\"true\"><path d=\"M26.0757 25.7588H19.0554V17.0847L12.035 10.0663V2.33946H26.0675L26.0757 25.7588ZM2.67723 25.7588V2.33946H9.68937V11.0301L16.7097 18.0485V25.7506L2.67723 25.7588ZM28.4131 0H0.339844V28.0982H28.4131V0Z\" fill=\"currentColor\"/></svg>"
+};
+
+/* ═════════ 케이스 파일: 개요 · 작동 방식 · 근거(출처·검증 상태) · 시사점 ═════════
+   근거 표의 status: v = 원문 확인, s = 보도·2차 출처, o = 우리 조 관찰(답사·시승 영상) */
+const SRC = {
+  hmg: 'https://www.hyundaimotorgroup.com/ko/news/CONT0000000000203675', asiae: 'https://view.asiae.co.kr/article/2026033015573081535', newswa: 'https://news-wa.com/article/automobiles/new-car/2026/03/06/20260306500003',
+  tsPet: 'https://www.tesla.com/ownersmanual/modely/en_us/GUID-4F3599A1-20D9-4A49-B4A0-5261F957C096.html', tsToy: 'https://www.tesla.com/ownersmanual/models/en_us/GUID-F6E2CD5E-F226-4167-AC48-BD021D1FFDAB.html',
+  grok: 'https://www.techradar.com/vehicle-tech/hybrid-electric-vehicles/tesla-introduces-grok-ai-into-some-of-its-cars-but-it-cant-control-the-vehicle-yet', grok2: 'https://techradar.com/vehicle-tech/hybrid-electric-vehicles/teslas-summer-update-makes-grok-the-smart-assistant-it-was-always-meant-to-be',
+  ytToy: 'https://www.youtube.com/watch?v=YLk3D5XUWtg', m9: 'https://www.autohome.com.cn/ask/24260730.html', m9b: 'https://auto.sina.cn/2026-07-19/detail-iniiiwie8199064.d.html', hs: 'https://c.m.163.com/news/a/L6AI376V0530WJIN.html', ytM9: 'https://www.youtube.com/watch?v=IcvNfkGnbzY',
+  kr: 'https://kr-asia.com/is-li-autos-commitment-to-maximizing-user-value-its-moat', cnc: 'https://carnewschina.com/2022/07/08/review-of-li-auto-l9-best-premium-family-car/', l9s: 'https://auto.sina.cn/2026-08-06/detail-inimizpf3071415.d.html', ytL9: 'https://www.youtube.com/watch?v=CEEhBFe03gY',
+  nomi: 'https://www.nio.com/blog/history-behind-nomi', nomiGpt: 'https://cdn.cnevpost.com/2024/04/12/nio-rolls-out-nomi-gpt', ytNio: 'https://www.youtube.com/watch?v=lcbemEu7-C4',
+  yu7: 'https://www.mi.com/global/event/human-car-home-launch-event/', yu7b: 'https://insidechinaauto.com/2025/06/26/xiaomi-yu7-launched-starting-from-rmb-253500-25750-35350/', hos: 'https://english.news18a.com/news/english_255784.html', ytYu7: 'https://www.youtube.com/watch?v=9IMIDQOQzf4',
+  zk009: 'https://www.zeekrlife.com/en-nz/posts/inner-beauty-how-the-zeekr-009-is-redefining-luxury-travel-in-the-electric-age', zk7x: 'https://v.daum.net/v/zCGalw3GZI', ytZk: 'https://www.youtube.com/watch?v=syzjCgQUlew',
+};
+const CASES = {
+  theme: { org: '현대자동차 × 포켓몬코리아', prod: '포켓몬 디스플레이 테마(피카츄 전광석화 · 메타몽 월드)', when: '2026.02.23 출시', where: 'ccNC 탑재 6개 차종(팰리세이드·아이오닉 9·넥쏘·아이오닉 6·쏘나타 디 엣지·스타리아) → OTA로 확대',
+    flow: ['마이현대 앱에서 대표 차량 등록', '블루링크 스토어에서 테마 구매', 'OTA로 차량에 설치', '설정 → 디스플레이 테마에서 적용', '시동 애니메이션 · 계기판 · 홈 카드 · 내비 아이콘이 함께 바뀜'],
+    facts: [['출시일', '2026.02.23', 'v', '현대차그룹 보도자료', SRC.hmg], ['적용 범위', '계기판·내비·시동 애니메이션', 'v', '현대차그룹 보도자료', SRC.hmg], ['가격', '2만 9,900원 (1개 매체 보도)', 's', '뉴스와', SRC.newswa], ['논란', '대상에서 빠진 기존 ccNC 차주 반발 → 순차 확대 발표', 's', '아시아경제', SRC.asiae]],
+    so: ['차량 기능이 아닌 화면 콘텐츠를 유료로 판매한 국내 첫 사례', '적용 차종이 ccNC 세대로 제한되어 기존 차주 반발이 발생. OTA 호환 범위가 고객 형평성 문제로 이어짐', '우리 서비스: 공간 모드에 조명·사운드·화면을 묶은 테마 팩 판매를 검토'] },
+  pet: { org: '테슬라(Tesla)', prod: '펫(도그) 모드 · 캠프 모드', when: '주차(P) 상태 전용 · 모델 S/3/X/Y/Cybertruck', where: '공조 화면에서 선택 · 중앙 화면 전체에 안내 표시',
+    flow: ['주차(P) 상태에서 공조 화면 열기', '유지 · 펫 · 캠프 중 선택', '펫: 실내 온도 유지 + 큰 안내 문구(이름·이미지 설정 가능)', '캠프: USB·저전압 전원 유지, 온도 유지', '캠프 중에는 감시 모드·경보 꺼짐'],
+    facts: [['펫 모드 조건', '주차 상태 · 실내가 너무 덥거나 공조 이상 시 켤 수 없음', 'v', 'Tesla 오너스 매뉴얼', SRC.tsPet], ['맞춤 설정', '반려동물 이름·이미지 변경', 'v', 'Tesla 오너스 매뉴얼', SRC.tsPet], ['캠프 모드', 'USB·저전압 전원 유지, 감시 모드·경보 꺼짐', 'v', 'Tesla 오너스 매뉴얼', SRC.tsPet], ['화면 구성', '별도 계기판 없이 중앙 화면 하나', 'o', '모델Y 시승 영상 · 11/22 답사', SRC.ytToy]],
+    so: ['주차 중 차 안을 쓰는 상황을 기능 이름으로 정의(펫·캠프)', '중앙 화면을 차 밖 사람에게 보여 주는 안내판으로 사용', '우리 서비스: 수면·캠핑 모드에 차 밖 안내 화면을 추가'] },
+  show: { org: '테슬라(Tesla)', prod: '토이박스 · 라이트 쇼 · Grok', when: '토이박스는 주차 중 · Grok은 2025.07 미국부터(2025.26 업데이트)', where: '중앙 화면 앱 → 토이박스 타일 · 라이트 쇼 대화창',
+    flow: ['토이박스에서 타일 선택(컬러라이저·붐박스·라이트 쇼 등)', '라이트 쇼: 쇼·예약 시간·볼륨 선택 후 확인', '차에서 내려 문을 닫으면 조명·미러·스피커가 음악에 맞춰 동작', 'Grok: 대화형 비서 → 이후 업데이트로 차량 기능 명령 추가'],
+    facts: [['라이트 쇼 주의', '야외 주차 · 공공도로 근처 사용 금지 · 노래·예약 설정 가능', 'v', 'Tesla 오너스 매뉴얼', SRC.tsToy], ['Grok 출시', '2025.07.12 이후 미국 인도 차량, AMD 프로세서 필요', 's', 'TechRadar', SRC.grok], ['Grok 확장', '이후 업데이트로 차량 기능 명령 추가', 's', 'TechRadar', SRC.grok2], ['답사 관찰', '노래방·영화관·악기·게임·화상회의 등 오락 기능 최다', 'o', '11/22 답사 · 토이박스 영상', SRC.ytToy]],
+    so: ['오락 기능을 브랜드 이미지로 활용. 사용 조건은 주차 상태로 제한', 'AI 비서의 역할이 대화에서 차량 기능 실행으로 넓어지는 중', '우리 서비스: 오락 기능은 처음부터 정차 조건과 함께 설계(중국 GB 7258 개정 초안과 같은 방향)'] },
+  cinema: { org: '화웨이 · 세레스(AITO)', prod: 'AITO M9 · 하모니OS 콕핏(HarmonySpace)', when: '2023 출시, 2026 연식 변경 · 하모니 콕핏 누적 200만 대(2026.08)', where: '계기판 · 중앙 · 조수석 3화면 + 천장 32″ 승강식 스크린',
+    flow: ['정차 상태에서 영화관 모드 진입', '천장 스크린 전개(주행 중 영상 잠금)', '세 손가락으로 밀어 다른 화면에 이어보기', '2열 레그레스트 독립 시트에서 시청'],
+    facts: [['천장 스크린', '32″ 승강식 투영 스크린', 's', '汽车之家', SRC.m9], ['영상 제한', '관람·투영은 정차 중만, 주행 시 자동 잠금', 's', '新浪汽车', SRC.m9b], ['하모니 콕핏', '누적 200만 대 (2026.08.27)', 's', '163.com', SRC.hs], ['시승 관찰', '크림색 실내, 3화면 + 천장 스크린, 2열 레그레스트', 'o', 'M9 시승 영상', SRC.ytM9]],
+    so: ['투영 스크린(하드웨어)과 화면 이어보기(소프트웨어)를 한 생태계 안에서 설계', '화면 수가 늘면서 어느 화면에서 볼지 고르는 동작이 새 과제가 됨', '우리 서비스: 영화관 모드에서 좌석·화면 전환을 1탭으로 처리'] },
+  family: { org: '리오토(理想)', prod: 'L9 · Li OS 가족 공간', when: '2022 출시 → 2026 연식 변경(“움직이는 스마트 콕핏”)', where: '중앙·조수석 듀얼 화면 + 천장 후석 스크린 + 운전대 터치스크린 + HUD',
+    flow: ['“냉장고 · 컬러TV · 큰 소파”로 한 문장 포지셔닝', '2열에서 후석 스크린·시트·냉장고를 직접 조작', '음성 비서 리샹통쉐로 좌석별 명령', '운전자는 계기판 대신 HUD + 운전대 화면'],
+    facts: [['포지셔닝', '냉장고·컬러TV·큰 소파로 가족 고객 공략', 's', 'KrASIA', SRC.kr], ['냉장고', '냉장 0~7℃ · 보온 35~50℃', 's', 'CarNewsChina', SRC.cnc], ['후석 화면', '15.7″ OLED(2022) → 21.4″ 3K', 's', 'Wikiwand 정리 · 新浪汽车', SRC.l9s], ['시승 관찰', '천장 후석 스크린 · 2열 콘솔 냉장고 · 운전대 화면', 'o', 'L9 시승 영상', SRC.ytL9]],
+    so: ['사양 대신 냉장고·TV·소파라는 생활 언어로 상품을 설명', '2열 탑승자가 직접 조작하는 구조. 운전석 중심 UI에서 벗어남', '우리 서비스: 가족 테마에 2열 전용 조작 권한을 분리'] },
+  ai: { org: 'NIO(蔚来)', prod: 'NOMI · NOMI GPT', when: '2018 ES8 첫 적용 · NOMI GPT 2024.04', where: '대시보드 위 얼굴형 AI + 세로형 중앙 화면',
+    flow: ['호출어 없이 여러 탑승자가 말 걸기', '말한 사람 쪽으로 NOMI가 회전', '대화·차량 조작 설명(설명서 검색 기반)', '조명 조합·표정 생성'],
+    facts: [['정체성', '첫 차량용 AI 시스템, 얼굴형 대시보드 로봇', 'v', 'NIO 블로그', SRC.nomi], ['NOMI GPT', '2024.04, Microsoft Azure OpenAI 기반', 's', 'CnEVPost', SRC.nomiGpt], ['기능', '대화·차량 조작 설명·조명 조합·표정 생성', 's', 'CnEVPost', SRC.nomiGpt], ['시승 관찰', '세로형 밝은 화면 · 왼쪽 메뉴 · 타이어 공기압 그리드', 'o', 'ET5 시승 영상', SRC.ytNio]],
+    so: ['음성 비서에 물리적 형태와 방향을 부여해 말한 좌석을 구분', '설명서 검색 기반 대화로 차량 매뉴얼 역할을 대신함', '우리 서비스: 실행 전 확인 카드에 요청한 좌석을 함께 표시'] },
+  home: { org: '샤오미(Xiaomi)', prod: 'YU7 · HyperOS 사람×차×집', when: '2025.06 출시 · HyperOS 1.16 OTA(2026.05)', where: '중앙 화면 카드 3장 + 앞유리 아래 하이퍼비전 띠 + 물리 버튼·다이얼',
+    flow: ['차 화면에서 집 기기(조명·공조·커튼 등) 조작', '도착 전 장면을 한 번에 실행', '하이퍼비전 띠에 속도·내비·시간 표시', '샤오아이 음성: 사투리·속삭임 모드'],
+    facts: [['생태계', '1,000개 이상 스마트홈 기기 연동 (보도)', 's', 'InsideChinaAuto', SRC.yu7b], ['하이퍼비전', '앞유리 아래 파노라마 정보 표시', 's', 'Xiaomi 발표 · TechRadar', SRC.yu7], ['HyperOS 1.16', '사투리·속삭임 모드·대화 기억', 's', 'news18a', SRC.hos], ['시승 관찰', '카드 3장(차량·내비·앱) · 화면 아래 물리 버튼 줄', 'o', 'YU7 시승 영상', SRC.ytYu7]],
+    so: ['차를 스마트폰·가전과 같은 생태계의 기기 하나로 취급', '이동 시간을 귀가 준비 시간으로 연결', '우리 서비스: 수면·캠핑 모드와 집 기기 장면을 연동'] },
+  rest: { org: '지커(ZEEKR)', prod: '7X 휴식 모드(캠핑·웰니스·세차) · 009 라운지 체어', when: '한국 출시 2026 (프로 5,299만 · 맥스 5,999만 · 울트라 6,999만 원)', where: '밝은 테마 중앙 화면 · 하단 공조 독 · 얇은 계기판 띠',
+    flow: ['모드 카드 1탭', '시트·조명·유리·공조가 한 번에 변경', '2열 다리 받침으로 휴식', '세차 모드: 창문·미러·와이퍼 일괄'],
+    facts: [['국내 가격', '프로 5,299만 · 맥스 5,999만 · 울트라 6,999만 원', 's', '국내 시승 보도', SRC.zk7x], ['009 라운지', '라운지 체어 모드 · 항온 냉장고', 'v', 'ZEEKR', SRC.zk009], ['답사 관찰', '캠핑·웰니스·세차 모드 많음 / 메뉴가 깊고 경로가 많다는 불만', 'o', '11/22 매장 답사', ''], ['시승 관찰', '앱 서랍의 라이트 쇼 · 2열 다리 받침 휴식 · 화면 아래 물리 버튼', 'o', '지커 7X 시승 영상', SRC.ytZk]],
+    so: ['우리 조 공간 모드 서비스의 출발점이 된 사례', '모드 구성은 충분하나 진입 경로가 깊다는 답사 의견. 1탭 진입과 하드키로 보완 가능', '우리 서비스: 같은 모드를 탑승 구성(혼자·연인·가족)에 맞춰 자동 조정'] },
+};
+const ST3 = { v: ['원문 확인', 'v'], s: ['보도·2차', 's'], o: ['우리 관찰', 'o'] };
+const BRAND = { theme: ['hyundai'], pet: ['tesla'], show: ['tesla'], cinema: ['huawei', 'aito'], family: ['liauto'], ai: ['nio'], home: ['xiaomi'], rest: ['zeekr'] };
+const BNAME = { theme: '현대자동차', pet: '테슬라', show: '테슬라', cinema: '화웨이 · AITO', family: '리오토', ai: 'NIO', home: '샤오미', rest: '지커' };
+const lg = (id, cls = '') => `<span class="lg ${cls}">${BRAND[id].map(k => `<i class="lg-${k}" title="${k}">${LOGO[k]}</i>`).join('')}</span>`;
+let caseTab = 0;
+function renderCase(m) {
+  const el = $('#casefile'); if (!m) { el.innerHTML = `<div class="cf-empty">위에서 사례를 고르면 개요, 작동 방식, 근거, 시사점이 이 자리에 정리됩니다.</div>`; return; }
+  const c = CASES[m.id], tabs = ['개요', '작동 방식', '근거', '시사점'];
+  const body = [
+    `<dl class="cf-dl"><dt>기업</dt><dd>${c.org}</dd><dt>제품·기능</dt><dd>${c.prod}</dd><dt>시점</dt><dd>${c.when}</dd><dt>화면 구성</dt><dd>${c.where}</dd></dl>`,
+    `<ol class="cf-flow">${c.flow.map((f, i) => `<li><i>${String(i + 1).padStart(2, '0')}</i><span>${f}</span></li>`).join('')}</ol>`,
+    `<table class="cf-tb"><thead><tr><th>항목</th><th>내용</th><th>근거</th></tr></thead><tbody>${c.facts.map(([a, b, s, n, u]) => `<tr><td>${a}</td><td>${b}</td><td><span class="st st-${s}">${ST3[s][0]}</span>${u ? `<a href="${u}" target="_blank" rel="noopener">${n}</a>` : n}</td></tr>`).join('')}</tbody></table>`,
+    `<ul class="cf-so">${c.so.map(s => `<li>${s}</li>`).join('')}</ul>`];
+  el.innerHTML = `<div class="cf-hd">${lg(m.id, 'big')}<div><span class="cf-no">CASE ${String(cur + 1).padStart(2, '0')}</span><b>${c.org}</b></div><span class="cf-pr">${c.prod}</span></div>
+    <div class="cf-tabs" role="tablist">${tabs.map((t, i) => `<button role="tab" aria-selected="${i === caseTab}" data-t="${i}">${t}</button>`).join('')}</div>
+    <div class="cf-body">${body[caseTab]}</div>
+    <div class="cf-legend"><span><span class="st st-v">원문 확인</span>제조사 매뉴얼·보도자료</span><span><span class="st st-s">보도·2차</span>언론·정리 자료</span><span><span class="st st-o">우리 관찰</span>매장 답사·공개 시승 영상</span></div>`;
+}
+$('#casefile').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; caseTab = +b.dataset.t; renderCase(MODES[cur]); });
+
+/* ═════════ 비교표 ═════════ */
+const BENCH = [
+  ['theme', '듀얼 12.3″ 파노라마', '있음 · 테마 적용', '설정 → 구매 → 적용', '없음', '유료 테마(OTA)', '화면 콘텐츠 판매'],
+  ['pet', '중앙 화면 1개', '없음', '공조 메뉴 1탭', '주차 전용', '기본 기능', '차 밖 안내 화면'],
+  ['show', '중앙 화면 1개', '없음', '토이박스 타일 · 대화창', '주차 전용', '기본 기능 + AI 비서', '정차 조건을 전제로 한 오락'],
+  ['cinema', '3화면 + 천장 32″', '있음', '세 손가락 이어보기', '영상은 정차 중만', '하모니 생태계', '화면 간 이어보기'],
+  ['family', '듀얼 + 후석 + 운전대 화면', 'HUD + 운전대 화면', '2열 터치 · 음성', '없음', '가족 공간 포지셔닝', '2열 중심 설계'],
+  ['ai', '세로 화면 + NOMI', '슬림 계기판', '호출어 없는 음성', '없음', 'NOMI GPT', '말한 좌석 인식'],
+  ['home', '카드 3장 + 하이퍼비전', '하이퍼비전 띠', '장면(사람×차×집)', '없음', '스마트홈 생태계', '집 기기 연동 장면'],
+  ['rest', '밝은 테마 화면 1개', '슬림 계기판', '모드 카드 1탭', '일부 주차 전용', '차량 가격에 포함', '1탭 진입 + 하드키'],
+];
+$('#bench').innerHTML = `<thead><tr><th>사례</th><th>화면 구성</th><th>계기판</th><th>핵심 조작</th><th>정차 조건</th><th>수익·생태계</th><th>우리 서비스 반영</th></tr></thead><tbody>${BENCH.map(r => { const i = MODES.findIndex(m => m.id === r[0]);
+  return `<tr data-i="${i}" tabindex="0"><td><div class="bc">${lg(r[0])}<div><b>${BNAME[r[0]]}</b><small>${MODES[i].name}</small></div></div></td>${r.slice(1).map(x => `<td>${x}</td>`).join('')}</tr>`; }).join('')}</tbody>`;
+const goCase = i => { if (auto) setAuto(false); open(i, false); $('#demo').scrollIntoView({ behavior: 'smooth' }); };
+$('#bench').addEventListener('click', e => { const r = e.target.closest('tr[data-i]'); if (r) goCase(+r.dataset.i); });
+$('#bench').addEventListener('keydown', e => { const r = e.target.closest('tr[data-i]'); if (r && e.key === 'Enter') goCase(+r.dataset.i); });
+
+/* ═════════ 시사점 ═════════ */
+const FINDS = [
+  ['화면 크기 경쟁에서 정차 중 공간 활용 경쟁으로', '8개 사례 중 4개(펫·캠프, 라이트 쇼, 영화관, 휴식)가 주차 상태를 조건으로 둡니다. 화면이 커지는 것보다 정차 시간에 무엇을 하게 하느냐가 차별점이 되고 있습니다.', ['pet', 'show', 'cinema', 'rest'], '수면·캠핑·영화관 모드를 기어 P 조건과 함께 설계'],
+  ['소프트웨어가 별도 매출원이 됨', '현대차는 화면 테마를 블루링크 스토어에서 유료로 판매했습니다(보도 기준 2만 9,900원). 다만 적용 차종 제한으로 기존 차주 반발이 있었고, 현대차는 순차 확대를 발표했습니다.', ['theme'], '공간 모드별 테마 팩(조명·사운드·화면) 판매 검토'],
+  ['AI 비서가 누가 말했는지 구분', 'NIO NOMI는 말한 좌석 쪽으로 회전하고, 테슬라 Grok은 업데이트로 차량 기능 명령을 받기 시작했습니다. 음성 명령의 주체와 실행 범위가 함께 넓어지는 중입니다.', ['ai', 'show'], '실행 전 확인 카드에 요청 좌석과 바뀌는 항목을 표시'],
+  ['차가 생태계의 기기 하나가 됨', '샤오미는 차 화면에서 집 기기를 조작하고, 화웨이 하모니 콕핏은 누적 200만 대(2026.08, 보도)를 넘겼습니다. 차 안 경험이 스마트폰·가전과 이어집니다.', ['home', 'cinema'], '도착 전 집 기기 장면을 공간 모드와 연동'],
+];
+$('#finds').innerHTML = FINDS.map(([h, p, ev, us], k) => `<article class="find fade"><span class="k">FINDING ${String(k + 1).padStart(2, '0')}</span><h3>${h}</h3><p>${p}</p>
+  <div class="ev">${ev.map(id => { const i = MODES.findIndex(m => m.id === id); return `<button data-i="${i}">${lg(id)}${MODES[i].name}</button>`; }).join('')}</div>
+  <div class="us"><b>반영</b>${us}</div></article>`).join('');
+$('#finds').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) goCase(+b.dataset.i); });
+
+/* ═════════ 출처 목록(사례 파일 근거에서 자동 생성) ═════════ */
+{ const seen = new Map();
+  MODES.forEach(m => CASES[m.id].facts.forEach(([, , s, n, u]) => { if (u && !seen.has(u)) seen.set(u, [n, s, m.id]); }));
+  $('#refs').innerHTML = [...seen].map(([u, [n, s, id]], k) => `<li><i>${String(k + 1).padStart(2, '0')}</i><span>${lg(id, 'sm')}<a href="${u}" target="_blank" rel="noopener">${n}</a> <small>${ST3[s][0]} · ${new URL(u).hostname.replace(/^www\./, '')}</small></span></li>`).join(''); }
+
+$('#dock').innerHTML = MODES.map((m, i) => `<button data-i="${i}" aria-pressed="false">${lg(m.id)}<small>${BNAME[m.id]}</small><span>${m.name}</span></button>`).join('');
+$('#brands').innerHTML = ['hyundai', 'tesla', 'huawei', 'aito', 'liauto', 'nio', 'xiaomi', 'zeekr'].map(k => `<span><span class="lg sm"><i class="lg-${k}">${LOGO[k]}</i></span>${{ hyundai: '현대차', tesla: '테슬라', huawei: '화웨이', aito: 'AITO', liauto: '리오토', nio: 'NIO', xiaomi: '샤오미', zeekr: '지커' }[k]}</span>`).join('');
+const start = MODES.findIndex(m => location.hash === '#' + m.id);
+if (start >= 0) open(start, false); else home();
+
+/* ── 스크롤: 진행 막대와 가벼운 등장 효과만 ── */
+const seen = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); seen.unobserve(en.target); } }), { threshold: .12 });
+document.querySelectorAll('.fade').forEach((el, k) => { el.style.transitionDelay = (k % 4) * 70 + 'ms'; seen.observe(el); });
+const bar = () => $('#pbar').style.transform = `scaleX(${Math.max(0, Math.min(1, scrollY / (document.documentElement.scrollHeight - innerHeight)))})`;
+addEventListener('scroll', bar, { passive: true }); bar();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+# 발표장 로컬판(실제 포켓몬 테마 이미지 포함) — 저장소에 올리지 않음
+site/assets_local/
+site/pokemon_local.html
+demo/service_local.html
+site/parts/chars_pokemon.js
+
+# 공개 사이트 배포본은 별도 저장소(carpotainment-benchmark)
+deploy/
+
+# 설치·테스트·백업
+build/node_modules/
+.playwright-mcp/
+demo/src_v*.html
+__pycache__/
+.DS_Store
+
+# 쓰지 않는 캐릭터 브랜드 로고
+site/logos_dl/pokemon.svg

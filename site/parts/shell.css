@@ -1,0 +1,136 @@
+/* 페이지 틀: 산업 벤치마크 보고서 형식. 큰 영문 헤드라인·장식 애니메이션 없이 번호 붙은 절, 표, 출처 중심 */
+:root{color-scheme:dark;--bg:#0c0e11;--bg2:#121519;--ink:#eceef1;--mute:#9aa1a9;--dim:#636a73;--line:#23272d;--hi:#c8322b;--ac:#7fd1ff;--sans:Pretendard,"Pretendard Variable","Noto Sans KR",system-ui,sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 var(--sans);letter-spacing:-.005em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+a{color:inherit}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:4px}
+.pbar{position:fixed;inset:0 0 auto;height:2px;z-index:60}.pbar i{display:block;height:100%;background:var(--hi);transform:scaleX(0);transform-origin:0 50%}
+nav.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:24px;height:56px;padding:0 max(3vw,16px);background:#0c0e11f2;border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.logo{font-weight:700;font-size:15px;text-decoration:none;display:flex;align-items:center;gap:10px}.logo i{width:10px;height:10px;background:var(--hi);display:block}
+.logo small{font-weight:400;color:var(--dim);font-size:13px}
+nav.top .links{margin-left:auto;display:flex;gap:4px}
+nav.top .links a{font-size:13.5px;text-decoration:none;color:var(--mute);padding:6px 10px;border-radius:4px}nav.top .links a:hover{color:#fff;background:#ffffff0d}
+nav.top .links a b{font-family:"IBM Plex Mono",monospace;font-weight:500;color:var(--dim);margin-right:6px;font-size:12px}
+.wrap,.cover,.sect{max-width:1320px;margin:0 auto;padding-left:max(3vw,16px);padding-right:max(3vw,16px)}
+/* 표지 */
+.cover{padding-top:9vh;padding-bottom:7vh;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:5vw;align-items:end;border-bottom:1px solid var(--line)}
+.cover .eb{font-size:13px;color:var(--mute);display:flex;gap:10px;align-items:center;margin-bottom:22px}.cover .eb i{width:22px;height:1px;background:var(--hi);display:block}
+.cover h1{margin:0;font-size:clamp(32px,4.2vw,58px);line-height:1.18;font-weight:700;letter-spacing:-.03em}
+.cover .lead{margin:22px 0 0;color:#c3c8ce;font-size:clamp(15px,1.15vw,17px);max-width:40em}
+.meta{margin:0;display:grid;grid-template-columns:92px minmax(0,1fr);border-top:1px solid #3a3f46}
+.meta dt,.meta dd{margin:0;padding:11px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.meta dt{color:var(--dim)}.meta dd{color:#d5d9de}
+.sum{max-width:1320px;margin:0 auto;padding:5vh max(3vw,16px) 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.sum div{padding:18px 22px 22px 0;border-top:2px solid #e9ecef;margin-right:22px}
+.sum b{display:block;font-size:16px;line-height:1.45;margin:8px 0 6px;letter-spacing:-.02em}
+.sum p{margin:0;color:var(--mute);font-size:13.5px}
+.sum span{font:500 12px "IBM Plex Mono",monospace;color:var(--dim)}
+/* 절 머리 */
+.sect{padding-top:11vh}
+.sh{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:0 18px;align-items:baseline;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.sh .n{font:500 13px "IBM Plex Mono",monospace;color:var(--hi)}
+.sh h2{margin:0;font-size:clamp(22px,2.1vw,30px);font-weight:700;letter-spacing:-.025em}
+.sh p{grid-column:2/4;margin:6px 0 0;color:var(--mute);font-size:14px;max-width:62em}
+.sh .r{font-size:12.5px;color:var(--dim)}
+.fade{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}.fade.in{opacity:1;transform:none}
+/* 시연 아래 조작줄 */
+.dock{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0;margin-top:16px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--bg2)}
+.dock button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:10px 12px 11px;border-right:1px solid var(--line);text-align:left;transition:background .2s,color .2s;position:relative}
+.dock button:last-child{border-right:0}
+.dock button small{font-size:11.5px;color:var(--dim)}.dock button span{font-size:13.5px;font-weight:600;color:#cdd2d8}
+.dock button:hover{background:#ffffff08}
+.dock button[aria-pressed=true]{background:#e9ecef}.dock button[aria-pressed=true] span{color:#0c0e11}.dock button[aria-pressed=true] small{color:#5b626b}
+.dock button[aria-pressed=true]::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--ac)}
+.dock button:active{transform:translateY(1px)}
+.under{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:12px}
+.auto,.ghostbtn{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border-radius:5px;border:1px solid #3a3f46;font-size:13.5px;font-weight:600;color:#dfe3e7;transition:background .2s,border-color .2s}
+.auto svg,.ghostbtn svg{width:12px;height:12px}
+.auto:hover,.ghostbtn:hover{border-color:#6a717a;background:#ffffff08}.auto:active,.ghostbtn:active{transform:translateY(1px)}
+.auto[aria-pressed=true]{background:#e9ecef;color:#0c0e11;border-color:#e9ecef}
+.prog{flex:1 1 200px;height:2px;background:#22272d;overflow:hidden}.prog i{display:block;height:100%;width:0;background:#e9ecef}
+.kbd{font-size:12px;color:var(--dim)}.kbd kbd{font:500 11px "IBM Plex Mono",monospace;border:1px solid #3a3f46;border-bottom-width:2px;border-radius:3px;padding:0 5px;color:#aab1b8;margin:0 2px}
+.hint{width:100%;margin:0;font-size:13.5px;color:#cfd4d9}.hint:not(:empty)::before{content:"조작";display:inline-block;font-size:11.5px;font-weight:600;color:#0c0e11;background:var(--ac);border-radius:3px;padding:0 6px;margin-right:8px;vertical-align:1px}
+.credit{width:100%;font-size:13.5px;color:var(--mute);margin:0}.credit:empty{display:none}
+/* 사례 파일 + 도면 */
+.eng{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px}
+.eng .bp{grid-column:1/-1}
+.casefile{border:1px solid var(--line);border-radius:6px;background:var(--bg2);display:flex;flex-direction:column;min-height:330px}
+.cf-empty{padding:28px;color:var(--mute);font-size:14px}
+.cf-hd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;padding:16px 20px 12px}
+.cf-hd .cf-no{display:block;font:500 11.5px "IBM Plex Mono",monospace;color:var(--ac)}.cf-hd b{font-size:17px;letter-spacing:-.02em}.cf-hd .cf-pr{grid-column:1/-1;color:var(--mute);font-size:13.5px}
+.cf-tabs{display:flex;gap:0;padding:0 20px;border-bottom:1px solid var(--line)}
+.cf-tabs button{padding:9px 14px 10px;font-size:13.5px;color:var(--mute);border-bottom:2px solid transparent;margin-bottom:-1px}
+.cf-tabs button[aria-selected=true]{color:#fff;border-color:#fff;font-weight:600}.cf-tabs button:hover{color:#fff}
+.cf-body{padding:16px 20px 20px;font-size:14px;animation:cfIn .3s ease both}
+@keyframes cfIn{from{opacity:0}}
+.cf-dl{margin:0;display:grid;grid-template-columns:86px minmax(0,1fr)}
+.cf-dl dt,.cf-dl dd{margin:0;padding:9px 0;border-bottom:1px solid #1c2025}.cf-dl dt{color:var(--dim);font-size:13px}.cf-dl dd{color:#dde1e5}
+.cf-flow{list-style:none;margin:0;padding:0;counter-reset:f}
+.cf-flow li{display:grid;grid-template-columns:34px minmax(0,1fr);padding:8px 0;border-bottom:1px solid #1c2025;color:#dde1e5}
+.cf-flow i{font:normal 500 12px "IBM Plex Mono",monospace;color:var(--dim);padding-top:2px}
+.cf-tb{width:100%;border-collapse:collapse;font-size:13px}
+.cf-tb th{text-align:left;font-weight:500;color:var(--dim);font-size:12px;padding:0 10px 8px 0;border-bottom:1px solid #2a2f35}
+.cf-tb td{padding:9px 10px 9px 0;border-bottom:1px solid #1c2025;vertical-align:top;color:#dde1e5}
+.cf-tb td:first-child{color:var(--mute);white-space:nowrap}.cf-tb td:last-child{width:34%;color:var(--mute)}
+.cf-tb a{color:#cfd4d9;text-underline-offset:3px;text-decoration-color:#4a5058}.cf-tb a:hover{color:#fff}
+.st{display:inline-block;font-size:11px;font-weight:600;border-radius:3px;padding:0 5px;margin-right:4px;vertical-align:1px}
+.st-v{background:#1f3a2a;color:#8fd6a8}.st-s{background:#3a3220;color:#e3c27a}.st-o{background:#1f2e45;color:#8db8ea}
+.cf-so{margin:0;padding:0;list-style:none}
+.cf-so li{padding:9px 0 9px 18px;border-bottom:1px solid #1c2025;position:relative;color:#dde1e5}
+.cf-so li::before{content:"";position:absolute;left:2px;top:17px;width:6px;height:1px;background:var(--mute)}
+.cf-so li:last-child{color:#fff}.cf-so li:last-child::before{background:var(--ac);height:2px}
+.cf-legend{margin-top:auto;padding:10px 20px;border-top:1px solid var(--line);font-size:12px;color:var(--dim);display:flex;gap:14px;flex-wrap:wrap}
+/* 비교표 */
+.tblw{overflow-x:auto;border:1px solid var(--line);border-radius:6px}
+#bench{width:100%;min-width:1080px;border-collapse:collapse;font-size:13.5px}
+#bench th{position:sticky;top:0;text-align:left;font-weight:600;font-size:12.5px;color:var(--mute);background:var(--bg2);padding:12px 14px;border-bottom:1px solid #2f343a}
+#bench td{padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top;color:#d5d9de}
+#bench td:first-child{white-space:nowrap}#bench td:first-child b{display:block;color:#fff;font-weight:600}#bench td:first-child small{color:var(--dim);font-size:12.5px}
+#bench td:last-child{color:#fff;background:#ffffff05}
+#bench tbody tr{cursor:pointer;transition:background .15s}#bench tbody tr:hover{background:#ffffff08}
+#bench tbody tr.on{background:#ffffff0d;box-shadow:inset 3px 0 0 var(--ac)}
+#bench tr:last-child td{border-bottom:0}
+.tnote{margin:10px 0 0;font-size:12.5px;color:var(--dim)}
+/* 시사점 */
+.finds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid #3a3f46}
+.find{padding:24px 28px 26px 0;border-bottom:1px solid var(--line)}
+.find:nth-child(odd){border-right:1px solid var(--line)}.find:nth-child(even){padding-left:28px}
+.find .k{font:500 12px "IBM Plex Mono",monospace;color:var(--hi)}
+.find h3{margin:6px 0 10px;font-size:19px;line-height:1.4;letter-spacing:-.02em}
+.find p{margin:0;color:#c3c8ce;font-size:14px}
+.find .ev{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.find .ev button{font-size:12.5px;color:#cfd4d9;border:1px solid #33383f;border-radius:4px;padding:3px 9px}.find .ev button:hover{border-color:#8a9199;color:#fff}
+.find .us{margin-top:14px;padding-top:12px;border-top:1px dashed #2f343a;font-size:13.5px;color:#e9ecef}.find .us b{color:var(--hi);font-weight:600;margin-right:8px;font-size:12.5px}
+/* 우리 서비스 */
+.svc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center;padding:28px 30px;border:1px solid #3a3f46;border-radius:6px;background:linear-gradient(90deg,#16191e,#0f1115)}
+.svc h3{margin:0 0 8px;font-size:21px;letter-spacing:-.02em}.svc p{margin:0;color:#c3c8ce;font-size:14.5px}
+.svc ul{margin:12px 0 0;padding:0;list-style:none;display:flex;gap:8px;flex-wrap:wrap}.svc li{font-size:12.5px;color:#cfd4d9;border:1px solid #33383f;border-radius:4px;padding:3px 9px}
+.svc a{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 20px;border-radius:5px;background:#e9ecef;color:#0c0e11;text-decoration:none;font-weight:700;font-size:14.5px}
+.svc a:hover{background:#fff}.svc a svg{width:16px;height:16px}
+/* 출처 */
+footer{max-width:1320px;margin:13vh auto 0;padding:28px max(3vw,16px) 46px;border-top:1px solid var(--line);font-size:12.5px;color:var(--dim)}
+footer h4{margin:0 0 12px;font-size:13px;color:var(--mute);font-weight:600}
+.refs{margin:0 0 22px;padding:0;list-style:none;columns:2;column-gap:40px}
+.refs li{break-inside:avoid;display:grid;grid-template-columns:28px minmax(0,1fr);padding:3px 0}
+.refs li i{font:normal 500 11.5px "IBM Plex Mono",monospace;color:#4f565e;padding-top:1px}
+.refs a{color:#a8aeb5;text-decoration:none}.refs a:hover{color:#fff;text-decoration:underline}
+.refs small{color:#5d646c}
+footer p{margin:4px 0}
+@media(max-width:1000px){.cover{grid-template-columns:minmax(0,1fr)}.sum{grid-template-columns:minmax(0,1fr)}.eng{grid-template-columns:minmax(0,1fr)}.dock{grid-template-columns:repeat(4,minmax(0,1fr))}.dock button:nth-child(4){border-right:0}.dock button:nth-child(-n+4){border-bottom:1px solid var(--line)}
+  .finds{grid-template-columns:minmax(0,1fr)}.find:nth-child(odd){border-right:0}.find:nth-child(even){padding-left:0}.refs{columns:1}.svc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){nav.top .links{display:none}.dash{grid-template-columns:minmax(0,1fr)}.clu,.cid{border-radius:10px}.sh{grid-template-columns:minmax(0,1fr)}.sh p{grid-column:1}.sh .r{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fade{opacity:1;transform:none}}
+/* 로고 */
+.lg{display:inline-flex;align-items:center;gap:6px;color:#e9ecef;vertical-align:-3px;margin-right:8px}
+.lg i{display:inline-grid;place-items:center;width:20px;height:20px}.lg svg{width:100%;height:100%}
+.lg .lg-zeekr,.lg .lg-xiaomi{width:18px;height:18px}.lg .lg-liauto{width:26px}
+.lg.big{gap:8px;margin:0}.lg.big i{width:40px;height:40px;border:1px solid #2f343a;border-radius:6px;padding:8px;background:#0c0e11}.lg.big .lg-liauto{width:52px}
+.lg.sm{margin-right:6px;vertical-align:-2px}.lg.sm i{width:14px;height:14px}.lg.sm .lg-liauto{width:18px}
+.dock .lg{margin:0 0 4px}.dock .lg i{width:18px;height:18px}.dock .lg .lg-liauto{width:24px}
+.dock button[aria-pressed=true] .lg{color:#0c0e11}
+.bc{display:flex;align-items:center;gap:4px}
+.brands{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}.brands span{display:inline-flex;align-items:center;font-size:13px;color:#d5d9de}
+.find .ev .lg{margin-right:6px}.find .ev .lg i{width:14px;height:14px}.find .ev .lg .lg-liauto{width:18px}
