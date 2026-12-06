@@ -10,6 +10,8 @@ const DEMO_URL = "https://kimbob0604-cmyk.github.io/carpotainment-benchmark/serv
 const SITE_URL = "https://kimbob0604-cmyk.github.io/carpotainment-benchmark/"; // 현업 사례 벤치마크 사이트(GitHub Pages)
 const HOME_URL = "https://kimbob0604-cmyk.github.io/carpotainment-project/"; // 시연 첫 화면(시연 2개 + PPT·대본 내려받기)
 const out = process.argv[2] || "../카포테인먼트_최종발표.pptx";
+// 발표장용(공개하지 않음): DECK_LOCAL=1 이면 현대차 캐릭터 테마 실제 화면(보도 사진) 숨김 장표를 맨 뒤에 추가
+const LOCAL = process.env.DECK_LOCAL === "1", LOCAL_SLIDE = 42, PRESS = (f) => require("path").join(__dirname, "../site/assets_local", f);
 
 const pres = new P(); pres.layout = "LAYOUT_WIDE"; pres.author = ""; pres.company = ""; pres.title = ""; pres.subject = "";
 const SEC = { Intro: 2, Market: 7, Players: 14, Cases: 21, "Our Service": 29, Appendix: 36 };
@@ -33,7 +35,7 @@ const SRC = {
   22: `각 사 매뉴얼·보도자료, ${RT}`, 23: `각 사 매뉴얼·보도자료, 언론 보도, ${RT}`, 24: RT, 25: RT, 26: RT,
   27: `J.D. Power, Deloitte, ${RT}`, 28: `J.D. Power, Deloitte, ${RT}`, 30: RT, 31: RT, 32: RT,
   36: `Frost & Sullivan, CIC, IMARC, MarketsandMarkets, ${RT}`, 37: `Gasgoo, Omdia, CPCA, CAAM, ${RT}`, 38: "LG전자, 한국경제신문, SmartToday, 각 사 IR",
-  39: `미국 BIS, 중국 공업정보화부, ${RT}`, 40: `현대차그룹, LG전자, IMD, Stockstar, Gasgoo, ${RT}`, 41: RT,
+  39: `미국 BIS, 중국 공업정보화부, ${RT}`, 40: `현대차그룹, LG전자, IMD, Stockstar, Gasgoo, ${RT}`, 41: RT, 42: "현대자동차그룹 뉴스룸",
 };
 { const content0 = H.content;
   H.content = (s, o) => { if (o.source) { if (!(o.n in SRC)) throw new Error(`${o.n}쪽 출처 미지정: ${o.source}`); s.addNotes(`원출처: ${o.source}`); o = { ...o, source: SRC[o.n] }; } return content0(s, o); }; }
@@ -540,8 +542,9 @@ function s24(s) {
   H.content(s, { section: "Our Service", title: "콘셉트 영상: 공간 모드 3가지와 4D 시네마", icon: null, n: s._n, source: "우리 조 제작 콘셉트 영상" });
   H.sub(s, { x: 32.4, r: 572 }, "콘셉트 영상", "1분 53초 · 클릭하면 재생");
   const cover = "data:image/jpeg;base64," + require("fs").readFileSync(A("concept_cover.jpg")).toString("base64");
+  // 테두리는 영상 뒤에 깐다(위에 덮으면 슬라이드쇼에서 클릭을 가로채 재생이 안 되고 다음 장으로 넘어감)
+  s.addShape(pres.shapes.RECTANGLE, { x: p(31.4), y: p(167), w: p(542), h: p(305.75), fill: { color: C.rule }, line: { type: "none" } });
   s.addMedia({ type: "video", path: A("concept.mp4"), cover, x: p(32.4), y: p(168), w: p(540), h: p(303.75) });
-  s.addShape(pres.shapes.RECTANGLE, { x: p(32.4), y: p(168), w: p(540), h: p(303.75), fill: { type: "none" }, line: { color: C.rule, width: 0.75 } });
   H.sub(s, { x: 596, r: 930 }, "장면 구성");
   [["0:00", "휴식 · 취침 모드", "좌석 리클라인 · 전기변색 유리 틴트"],
    ["0:23", "아이돌봄 모드", "2열 카메라 · 운전석 헤드레스트 스피커로 음향 집중"],
@@ -561,6 +564,7 @@ function s24(s) {
   const s = slide();
   H.content(s, { section: "Our Service", title: "라이브 시연: CAR:POTAINMENT 공간 모드", icon: null, n: s._n, source: "우리 조 제작 시연 서비스 · 사례 벤치마크 사이트(GitHub Pages, 로컬 백업 site/index.html)" });
   H.sub(s, { x: 32.4, r: 640 }, "시연 화면 (가족 · 영화관)");
+  if (LOCAL) s.addText("캐릭터 테마 실제 화면 보기 ›", { x: p(420), y: p(140), w: p(212), h: p(22), align: "right", valign: "middle", fontFace: F.b, fontSize: 10.5, bold: true, color: C.main, margin: 0, hyperlink: { slide: LOCAL_SLIDE } });
   H.sub(s, { x: 660, r: 930 }, "직접 눌러 보기");
   s.addImage({ path: A("demo_shot.png"), x: p(32.4), y: p(168), w: p(600), h: p(337.5 * 0.9), sizing: { type: "cover", w: p(600), h: p(303.75) }, hyperlink: { url: DEMO_URL } });
   s.addShape(pres.shapes.RECTANGLE, { x: p(32.4), y: p(168), w: p(600), h: p(303.75), fill: { type: "none" }, line: { color: C.rule, width: 0.75 } });
@@ -696,6 +700,22 @@ const ap = (title, source) => { const s = slide(); H.content(s, { section: "Appe
   s.addTable(rows.map((r, i) => r.map((v, j) => ({ text: v, options: i === 0 ? { bold: true, color: "FFFFFF", fill: { color: C.deep }, align: "center" }
     : { bold: j === 0, color: j === 0 ? C.main : C.ink, fill: { color: j === 0 ? C.tint : "FFFFFF" }, border: [{ type: "none" }, { type: "none" }, { pt: 0.5, color: "D9D9D9" }, { type: "none" }] } }))),
     { x: p(32.4), y: p(168), w: p(897), colW: [p(190), p(707)], rowH: p(25), fontFace: F.r, fontSize: 10.5, margin: [0, 0.06, 0, 0.06], valign: "middle" });
+}
+
+// ═════════ 42. (발표장용 숨김 장표) 캐릭터 테마 실제 화면: 현대차그룹 보도 사진 원본 인용 ═════════
+if (LOCAL) {
+  const s = slide(); s.hidden = true;
+  if (s._n !== LOCAL_SLIDE) throw new Error(`숨김 장표 번호 ${s._n} ≠ ${LOCAL_SLIDE}`);
+  H.content(s, { section: "Our Service", title: "캐릭터 테마 실제 화면: 현대차 × 포켓몬코리아", icon: null, n: s._n, source: "현대자동차그룹 뉴스룸" });
+  [["hyundai_pokemon_2.jpg", "피카츄 전광석화", "홈 카드 6장 · 계기판 배경 · 시동 화면이 함께 바뀜"], ["hyundai_pokemon_3.jpg", "메타몽 월드", "같은 화면 구성에 다른 캐릭터 · 색 테마 적용"]].forEach(([f, t, b], i) => {
+    const x = i ? 491.8 : 32.4, c = { x, r: x + 438 };
+    H.sub(s, c, t);
+    s.addImage({ path: PRESS(f), x: p(x), y: p(170), w: p(438), h: p(246.4) });
+    s.addText(b, { x: p(x), y: p(422), w: p(438), h: p(20), fontFace: F.r, fontSize: 10.5, color: C.ink, margin: 0 });
+  });
+  note(s, "현대자동차그룹 뉴스룸 보도 사진(2026.02.23) 원본 인용 · 캐릭터 © Nintendo / Creatures Inc. / GAME FREAK inc. · 수업 발표용, 배포 금지", 32.4, 450, 897);
+  s.addText("← 라이브 시연(32쪽)으로", { x: p(32.4), y: p(478), w: p(180), h: p(22), valign: "middle", fontFace: F.b, fontSize: 10.5, bold: true, color: C.main, margin: 0, hyperlink: { slide: 32 } });
+  s.addNotes("숨김 장표: 32쪽 '캐릭터 테마 실제 화면 보기'로만 들어오고, 왼쪽 아래 버튼으로 32쪽에 돌아감.");
 }
 
 // ── 노트: 팀 대본(발표대본.docx → data/script.json) + 출처 세부 메모 ──
