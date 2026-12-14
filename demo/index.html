@@ -198,6 +198,8 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:6px
 .keys button:active{transform:translateY(2px);box-shadow:0 1px 0 #000,inset 0 1px 0 #444a52}
 .sim{justify-self:end;display:flex;gap:8px}
 .sim button{font-size:12px;color:var(--mute);border:1px solid #333a43;border-radius:6px;padding:6px 10px}.sim button[aria-pressed=true]{color:#fff;border-color:var(--hi);background:#3a1414}
+/* 휴대폰: 하드키를 아래 줄로 내려 가로 넘침을 막음 */
+@media(max-width:600px){.hw{grid-template-columns:auto auto;justify-content:space-between;gap:12px}.keys{grid-row:2;grid-column:1/-1;gap:8px}.keys button{flex:1;min-width:0}.sim{grid-row:1;grid-column:2}}
 /* 변경 로그 */
 .logw{width:min(96vw,calc((100vh - 230px)*16/9));margin:12px 0 18px;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;font-size:12.5px}
 .logw h6{margin:3px 0 0;font-size:12px;color:var(--dim);font-weight:600;white-space:nowrap}
